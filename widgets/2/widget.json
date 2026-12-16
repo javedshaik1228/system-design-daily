@@ -1,0 +1,26 @@
+{
+ "harness": "2.0",
+ "platform": "android",
+ "name": "System Design Daily 2",
+ "prompt": "A second large widget like System Design Daily, for all the content of the system design PDF: start with network protocols, and hub vs switch vs router. Daily, with an on demand \"next blog\". Each card has its own kind of illustration, more icons, always light, not like flowcharts. On tap a longer read and interview style. Keep everything local.",
+ "look": {
+  "level": 3,
+  "style": "Picture of its own",
+  "manner": true,
+  "idea": "Today's topic as a picture of its own kind",
+  "hero": "The drawing, another kind for each topic: roads, bar chart, circles, treasure map, bands, cut-open houses, vault, pipes, factory belt, kitchens",
+  "archetype": "picture",
+  "palette": "always light, as asked: the same warm white ground in dark mode, a pale field of another color for each drawing, strong blue button",
+  "type": "default, title Bold"
+ },
+ "hosts": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "daily",
+   "every": 1440
+  }
+ ]
+}

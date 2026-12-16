@@ -1,0 +1,13 @@
+{
+  "name": "system-design-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build-online.mjs && node build.mjs && node readme.mjs",
+    "check": "node build.mjs --check"
+  }
+}
