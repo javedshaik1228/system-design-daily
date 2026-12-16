@@ -36,7 +36,7 @@ Keep the order of the old entries. The widget counts the days from blog 1, so ne
 
 The code runs only inside the Claude app. It is not an Android Studio project.
 
-## The blogs: 151 so far
+## The blogs: 167 so far
 
 The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
 
@@ -193,3 +193,19 @@ The topics and page numbers come from the PDF "Big Archive System Design 2025" b
 | 149 | 20 words for system design | 134 |
 | 150 | Six ways to test a system | 216 |
 | 151 | Git commands you'll need | 136 |
+| 152 | How to learn APIs | 30 |
+| 153 | How to learn backend | 108 |
+| 154 | How to learn GenAI | 77 |
+| 155 | How to learn AI agents | 228 |
+| 156 | Kubernetes in ten words | 210 |
+| 157 | The cloud, as a pizza | 153 |
+| 158 | How to learn databases | 252 |
+| 159 | What a data engineer learns | 124 |
+| 160 | What an architect must know | 100 |
+| 161 | AI tools for coding | 120 |
+| 162 | Which protocol needs which? | 118 |
+| 163 | The parts of a network | 376 |
+| 164 | What makes a good API | 380 |
+| 165 | Everything around HTTP | 421 |
+| 166 | CI/CD in plain words | 308 |
+| 167 | A star map of AI words | 194 |
