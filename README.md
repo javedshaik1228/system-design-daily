@@ -1,8 +1,18 @@
 # System Design Daily
 
-An Android Home Screen widget for the Claude app. It shows one system design blog a day as a drawing, with a "Next blog" button. Tap the drawing for a long read or an interview view.
+One system design blog a day, as a drawing on your Android Home Screen. Tap it for the long read or an interview view. "Next blog" brings the next one at once.
 
-The widget loads the blogs from the `cards` folder of this repo and keeps the next few on the phone. A blog that is added here shows up in the widget by itself, with no new version of the widget.
+![The home page, a blog and the widget](drawings/app.png)
+
+## Install
+
+1. On your Android phone, open the [latest release](https://github.com/javedshaik1228/system-design-daily/releases/latest) and download the `.apk` file.
+2. Open the file. Android asks once if your browser may install apps: allow it.
+3. Open the app and tap "Add the widget to the Home Screen".
+
+It needs Android 8 or later. There is no account, no ads and no tracking. All blogs come with the app, so it works offline. Twice a day it looks in the `cards` folder of this repo for new ones.
+
+The same blogs also run as a widget inside the Claude app (folder `online`).
 
 ## Folders
 
@@ -11,7 +21,8 @@ The widget loads the blogs from the `cards` folder of this repo and keeps the ne
 | `topics` | The source of the newer blogs: text and drawing side by side |
 | `widgets/1`, `widgets/2` | The source of the first 20 blogs, which are also 2 offline widgets |
 | `cards` | Built. `index.json` is the list, then one file per blog. The widget reads these |
-| `online` | The widget that loads the blogs |
+| `android` | The Android app: its code, its build script and its tests |
+| `online` | The widget for the Claude app |
 | `engine` | Drawing helpers, colors, icons and layouts |
 | `dist` | Built. `online` is the widget with all blogs, `1` and `2` are the offline ones |
 | `drawings` | Pictures of the first 20 cards |
@@ -34,7 +45,11 @@ node readme.mjs         # write this file
 
 Keep the order of the old entries. The widget counts the days from blog 1, so new blogs belong at the end.
 
-The code runs only inside the Claude app. It is not an Android Studio project.
+## Build the app
+
+`android/build.sh` makes the APK on Ubuntu 24.04 with packages from its own archive, listed at the top of the file. It is not an Android Studio project. Each change to `android` is tested on emulators with Android 8, 12 and 15.
+
+To release a new version, raise `android/version.txt` and build with the same signing key. Phones refuse an update that is signed with another key. The key is not in this repo.
 
 ## The blogs: 167 so far
 
