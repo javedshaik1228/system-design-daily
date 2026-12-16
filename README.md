@@ -36,7 +36,7 @@ Keep the order of the old entries. The widget counts the days from blog 1, so ne
 
 The code runs only inside the Claude app. It is not an Android Studio project.
 
-## The blogs: 56 so far
+## The blogs: 78 so far
 
 The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
 
@@ -98,3 +98,25 @@ The topics and page numbers come from the PDF "Big Archive System Design 2025" b
 | 54 | 5 pillars of API design | 168 |
 | 55 | The memory pyramid | 170 |
 | 56 | 4 ways to scale Kubernetes | 172 |
+| 57 | From idea to production | 184 |
+| 58 | What is event sourcing? | 186 |
+| 59 | How a data lake works | 188 |
+| 60 | How RabbitMQ works | 206 |
+| 61 | 6 space-saving structures | 212 |
+| 62 | 5 normal forms, plainly | 214 |
+| 63 | How CQRS works | 218 |
+| 64 | How MongoDB works | 220 |
+| 65 | How Netflix outgrew itself | 258 |
+| 66 | Airbnb leaves its monolith | 57 |
+| 67 | Which key-value store? | 83 |
+| 68 | 18 design patterns, sorted | 122 |
+| 69 | 9 OOP patterns to know | 139 |
+| 70 | The 4 pillars of OOP | 141 |
+| 71 | REST APIs done well | 143 |
+| 72 | AWS services on one map | 145 |
+| 73 | LLM words, explained | 147 |
+| 74 | 9 rules for clean code | 149 |
+| 75 | 4 ways to deploy | 160 |
+| 76 | A map of system design | 162 |
+| 77 | 6 kinds of servers | 180 |
+| 78 | AI, ML, deep or generative? | 200 |

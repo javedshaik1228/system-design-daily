@@ -1,0 +1,93 @@
+export default [
+  { id: "llm-glossary", t: "LLM words, explained", p: 147, idea: "Five groups make the jargon easy",
+    lanes: [["Training: how it learns", "blue", "book"], ["Prompts: how you ask", "amber", "letter"], ["Temperature: how bold", "pink", "flame"]],
+    draw: g => { g.paper("cream"); g.head("One dial that everybody meets", "brown");
+      g.box(40, 44, 22, 168, "white", 11); g.box(46, 96, 10, 110, "red", 5); g.dot(51, 214, 20, "red"); g.t("temperature", 52, 250, 90);
+      [["0.0", "The sky is blue", "the same each time", "sky", 168], ["0.7", "The sky is wide today", "a bit of life", "leaf", 112], ["1.5", "The sky hums in green", "odd, sometimes wrong", "coral", 56]].forEach(([n, t, w, c, y]) => { g.line([[66, y + 22], [92, y + 22]], "brown", 2); g.t(n, 110, y + 22, 34, "brown", 15); g.box(132, y, 200, 46, c, 12); g.t(t, 232, y + 14, 192); g.t(w, 232, y + 33, 192); });
+      g.foot("Low for facts and code, higher for ideas", "brown"); },
+    read: ["Every field has its jargon, and this one makes new words weekly. They fall into five groups. Learn the groups, and a new word finds its place.",
+      "# 1. The model", "A foundation model is trained on a huge mix of text and can do a bit of everything. Instruction-tuned means that it learned to follow requests. Multimodal models also take pictures or sound. Reasoning models think in steps before they answer. Small models run on a phone.",
+      "# 2. Training", "Pretraining is the long, costly part: guess the next word, billions of times. Fine-tuning then teaches a task with fewer examples. RLHF uses people's ratings to shape the style. DPO reaches a similar goal in a simpler way. LoRA trains a small add-on and leaves the big model alone.",
+      "# 3. Asking", "The system prompt sets the role, the user prompt is your question. Zero-shot means no examples, few-shot means a handful. Chain of thought lets the model write down its steps. The context window is how much it can look at in one go, like the size of a desk.",
+      "# 4. Answering", "Inference is the model at work. Temperature sets how bold it is. At zero it nearly always takes the likeliest word. Higher up it takes chances. Max tokens cuts the length. And a hallucination is an answer that sounds right and isn't.",
+      "# 5. Looking things up", "RAG lets the model read your documents first. They're cut into chunks, each chunk becomes an embedding, a list of numbers for its meaning. A vector database finds the closest ones. A reranker sorts them once more, so that the best is on top.",
+      "# Two that get mixed up", "Parameters are what the model learned and don't change while you chat. Context is what you give it now, and it's gone when the chat ends."],
+    ask: ["Q: What does temperature do?", "It flattens or sharpens the odds for the next word. Low is steady, high is varied.", "Q: Fine-tuning or RAG?", "Fine-tuning changes how it behaves. RAG changes what it knows right now.", "Q: Why do models hallucinate?", "They're trained to continue text plausibly, not to check it. Sources and checks help.", "Say this: parameters are memory from school, context is the open book on the desk."] },
+
+  { id: "clean-code", t: "9 rules for clean code", p: 149, idea: "Write for the person who reads it next",
+    lanes: [["Good names", "blue", "pencil"], ["One job each", "amber", "gear"], ["Say why, not what", "green", "letter"]],
+    draw: g => { g.paper("mist"); g.head("The same desk, before and after", "blue"); g.box(12, 38, 322, 100, "ink", 10); g.box(12, 152, 322, 100, "white", 10);
+      g.l("if (d > 86400 && f) {", 26, 60, 220, "coral", 15); g.l("  // check d", 34, 84, 160, "grey", 15); g.l("  x(d, f, 1, 0, true) }", 34, 108, 230, "coral", 15); g.icon("bug", 300, 86, 46);
+      g.l("if (isExpired(session)) {", 26, 176, 230, "blue", 15); g.l("  logOut(user)", 34, 202, 160, "green", 15); g.l("}", 26, 226, 30, "blue", 15); g.icon("sprout", 300, 202, 46);
+      g.foot("Nobody needs a comment for the second one", "blue"); },
+    read: ["Code is written once and read many times, often by you, half a year later, tired. These nine habits are kindness to that person.",
+      "# Names", "Say what a thing is for: daysUntilExpiry, not d. Yes-or-no values should read like a statement: isPaid, hasAccess. And give bare numbers a name. 86400 is a riddle, DAY_SECONDS is an answer.",
+      "# Functions", "One function, one job. If you need the word \"and\" to describe it, split it. Keep arguments few. Three is plenty, and a lone true at the end tells the reader nothing. Group things that belong together into one object.",
+      "# Flow", "Deep nesting is hard to hold in your head. Handle the odd cases first and leave early. What remains is the main path, flat and easy to follow.",
+      "# Don't repeat yourself, with care", "Two copies of a rule mean that one day one of them is wrong. But don't join things that only look alike. Two pieces of code that change for different reasons should stay apart. A wrong shared function is worse than a little repetition.",
+      "# Comments", "Say why, not what. \"Add one to i\" helps nobody. \"The bank counts the first day too, see ticket 812\" saves someone an afternoon. A comment that explains confusing code is often a sign to fix the code.",
+      "# And don't overdo it", "Clean code is a means. Twenty tiny functions that jump from one to the next can be harder to follow than one plain page. Ask a colleague to read it aloud. Where they stumble is where you should work.",
+      "Leave each place a bit tidier than you found it. That beats the great cleanup that never comes."],
+    ask: ["Q: When is repetition fine?", "When two pieces look alike by chance and will change for different reasons.", "Q: What is a guard clause?", "A check at the top that leaves early, so the main path isn't nested.", "Q: How do you judge clean code?", "Can a new colleague change it safely without asking me?", "Say this: I optimize for reading and changing, because that's where the time goes."] },
+
+  { id: "deploy-ways", t: "4 ways to deploy", p: 160, idea: "How many users see the mistake?",
+    lanes: [["All at once", "pink", "truck"], ["Blue and green", "blue", "layers"], ["Canary: a few first", "amber", "bell"]],
+    draw: g => { g.paper("sage"); g.head("If the new version is bad, who notices?", "green");
+      const crowd = (y, hit, t, w) => { g.l(t, 12, y, 110, "green", 15); g.l(w, 12, y + 20, 116); for (let i = 0; i < 10; i++) { const x = 140 + i * 21, c = hit.includes(i); g.dot(x, y, c ? 7.5 : 6, c ? "red" : "leaf"); g.box(x - (c ? 8 : 7), y + 9, c ? 16 : 14, 12, c ? "red" : "leaf", 5); } };
+      crowd(60, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "All at once", "no way back"); crowd(112, [0, 1, 2], "Blue-green", "switch back fast"); crowd(164, [0], "Canary", "a few go first"); crowd(216, [1, 3, 5, 7, 9], "A/B test", "tests two ideas");
+      g.foot("Red: users on the new version when trouble starts"); },
+    read: ["A release is the riskiest minute of the day. You can't remove the risk, but you can choose how many people meet it.",
+      "# All at once", "Stop the old, start the new, for every service together. It's simple, and for a small tool at night it's fine. But if something is wrong, everybody sees it, and going back is messy, since all the services moved at the same time.",
+      "# Blue-green", "You run two full copies. Blue serves the users, green gets the new version. Test green in peace, then flip the switch. If trouble starts, flip back within seconds.", "The price is double the machines, at least for a while. And the database is the hard part. There's only one, so it must work with both versions.",
+      "# Canary", "Miners once took a canary into the tunnel as an early warning. Here a small share of users gets the new version, perhaps one in a hundred. Watch the errors and the speed. If all is calm, go to five, to twenty, to all.", "It's cheaper than two copies and catches what tests miss. You need good monitoring, though. A canary that nobody watches is just a slow release.",
+      "# A/B test", "This one looks alike and has another goal. It doesn't ask \"is it broken?\" but \"is it better?\" Two versions run side by side, and you compare what people do. Let it run long enough, or you'll celebrate chance.",
+      "# Rolling, the missing one", "The PDF doesn't list the most common kind. Kubernetes replaces copies a few at a time, and old and new run together for a while.",
+      "# The trick behind all of them", "Separate deploying from releasing. Ship the code switched off behind a feature flag. Turn it on for yourself, then for a few, then for all. Turning it off again takes one click."],
+    ask: ["Q: Blue-green or canary?", "Blue-green for an instant way back. Canary to limit the damage and learn from real traffic.", "Q: How do you change the database safely?", "In steps: add the new column, write both, move readers, then remove the old one.", "Q: Canary or A/B test?", "A canary checks health. An A/B test compares an idea.", "Say this: small changes, few users first, and a way back that we've practiced."] },
+
+  { id: "topic-map", t: "A map of system design", p: 162, idea: "Six regions, and one road through them",
+    lanes: [["App, network, data", "blue", "flag"], ["Scale and secure", "pink", "shield"], ["Ship and watch", "green", "eye"]],
+    draw: g => { g.paper("mist"); g.box(0, 0, 346, 304, "sky", 14); g.head("The islands of system design");
+      const isle = (x, y, w, h, c, t, what, i) => { g.box(x, y, w, h, c, 28); g.icon(i, x + 24, y + h / 2, 30); g.l(t, x + 44, y + h / 2 - 9, w - 46, "ink", 13); g.l(what, x + 44, y + h / 2 + 10, w - 46, "ink", 12); };
+      isle(8, 44, 156, 60, "leaf", "Application", "design, quality", "browser"); isle(180, 44, 156, 60, "cream2", "Network", "APIs, messages", "globe"); isle(180, 128, 156, 60, "lilac", "Data", "stores, copies", "db"); isle(8, 128, 156, 60, "ochre", "Scale", "cache, balance", "rocket"); isle(8, 212, 156, 60, "coral", "Safety, sight", "login, logs", "shield"); isle(180, 212, 156, 60, "leaf", "Delivery", "CI/CD, cloud", "truck");
+      [[[164, 74], [180, 74]], [[258, 106], [258, 124]], [[180, 158], [164, 158]], [[86, 192], [86, 208]], [[164, 242], [180, 242]]].forEach(p => g.line(p, "ink", 3, [2, 6])); },
+    read: ["System design feels endless. It helps to see it as a map with six regions, and to walk through them in the same order each time. In an interview, this walk is your plan.",
+      "# 1. The application", "What should it do, and how well? How many users, how fast, how often may it fail? Then the shape: one well-ordered app, or several services. Most mistakes happen here, when people start drawing boxes before they've asked.",
+      "# 2. The network", "How do the parts talk? REST or GraphQL at the edge, gRPC inside, a queue when the answer can wait, a WebSocket when news should arrive by itself.",
+      "# 3. The data", "The heart of most designs. What do you store, and how do you ask for it? Relational or not, which indexes, how many copies, and where do you split when it grows? How fresh must a read be?",
+      "# 4. Growing", "Keep servers free of state, so you can add more. Put a balancer in front and a cache where reads hurt. Limit what one client may take.",
+      "# 5. Safety and sight", "Who may come in, and what may they do? And when something goes wrong at night, can you see what? Logs tell what happened, metrics tell how much, traces tell where.",
+      "# 6. Delivery", "How does new code get out, and how does it come back if it's bad? What do you do if a whole region is gone? When did you last test the backup?",
+      "# How to use the map", "Don't learn everything at once. Take one system you know, say a food delivery app, and walk the six islands with it. Where you have nothing to say is what to read next."],
+    ask: ["Q: How do you start a design question?", "With what it must do, then numbers: users, requests per second, data per year, reads against writes.", "Q: Which number shapes a design most?", "Usually the ratio of reads to writes. It tells you whether caches and copies help.", "Q: How do you finish?", "Name the weak points yourself and say what you'd watch and fix next.", "Say this: needs, numbers, data, then boxes. Never boxes first."] },
+
+  { id: "server-types", t: "6 kinds of servers", p: 180, idea: "A server is a job, not a machine",
+    lanes: [["Web and mail", "blue", "browser"], ["DNS: the directory", "amber", "book"], ["Proxy: the go-between", "green", "mask"]],
+    draw: g => { g.paper("blush"); g.head("Six shops in one street", "red"); g.floor(246, "grey");
+      [["Web", "browser", "sky", "pages"], ["E-mail", "letter", "leaf", "post"], ["DNS", "book", "ochre", "names"], ["Proxy", "mask", "lilac", "stand-in"], ["FTP", "folder", "coral", "files"], ["Origin", "house", "sky", "the source"]].forEach(([t, i, c, w], n) => { const x = 8 + (n % 3) * 112, y = 40 + Math.floor(n / 3) * 104; g.box(x, y + 18, 106, 78, "white", 4); for (let k = 0; k < 6; k++) g.box(x + k * 17.7, y + 12, 17.6, 16, k % 2 ? "white" : c, 0); g.t(t, x + 74, y + 48, 62, "ink", 15); g.icon(i, x + 24, y + 60, 34); g.t(w, x + 72, y + 74, 72); });
+      g.foot("One machine can run several of these shops", "ink"); },
+    read: ["\"The server is down\" can mean six different things. A server isn't a special machine. It's a program that waits for requests and answers them. One computer can play several of these parts.",
+      "# Web server", "It hands out pages and files over HTTP. Nginx and Apache are the classics. When the page has to be computed first, an application server does that, and the web server passes the request on.",
+      "# Mail server", "It sends, receives and stores mail. SMTP moves mail between servers, IMAP lets you read it. Running your own sounds fun until other servers take you for a spammer.",
+      "# DNS server", "It turns names into addresses. If it fails, all the others may be in perfect health and nobody finds them. That's why people say it's always DNS.",
+      "# Proxy server", "It stands between two sides. A forward proxy works for the clients: a company uses it to filter or to hide who is asking. A reverse proxy works for the servers: it takes the requests, spreads them and handles encryption.",
+      "# FTP server", "It moves files up and down. Plain FTP sends passwords in the open, so use SFTP instead. Much of this work has moved to object storage such as S3.",
+      "# Origin server", "It holds the original. A CDN keeps copies all over the world and asks the origin only when its copy is missing or too old. So a good CDN protects the origin from the crowd.",
+      "# And a few more", "The list leaves out some that you'll meet daily: database servers, cache servers and servers that run AI models.", "Keep in mind that each one is a door. Run only what you need, keep it updated, and don't put two unrelated doors in the same wall without a reason."],
+    ask: ["Q: Web server or application server?", "A web server delivers files and passes requests on. An application server runs your code.", "Q: Forward or reverse proxy?", "A forward proxy stands in front of clients. A reverse proxy stands in front of servers.", "Q: What's an origin server?", "The true source behind a CDN. The CDN asks it only when its own copy won't do.", "Say this: I name servers by their job, and one box can have several."] },
+
+  { id: "ai-ml-dl", t: "AI, ML, deep or generative?", p: 200, idea: "Four dolls, each inside the next",
+    lanes: [["AI: the big idea", "blue", "robot"], ["ML: learns from data", "green", "sprout"], ["GenAI: makes new things", "pink", "pencil"]],
+    draw: g => { g.paper("blush"); g.head("Nested like wooden dolls", "red");
+      const doll = (x, h, c, t, face = 12) => { const y = 226 - h, w = h * 0.56; g.box(x - w / 2, y + h * 0.3, w, h * 0.7, c, w * 0.42); g.dot(x, y + h * 0.24, w * 0.36, c); g.dot(x, y + h * 0.25, w * 0.23, "blush2"); g.dot(x - w * 0.08, y + h * 0.24, w * 0.025 + 0.8, "ink"); g.dot(x + w * 0.08, y + h * 0.24, w * 0.025 + 0.8, "ink"); g.dot(x, y + h * 0.66, w * 0.3, "white"); };
+      doll(62, 178, "blue"); doll(160, 142, "green"); doll(240, 108, "ochre"); doll(306, 80, "red"); g.t("AI", 62, 166, 50, "blue", 24); g.t("ML", 160, 178, 40, "green", 17); g.t("deep", 240, 190, 40, "brown", 13); g.t("new", 306, 199, 30, "red", 12);
+      [["acts smart", 62], ["learns from examples", 160], ["many layers", 244], ["makes things", 310]].forEach(([t, x]) => g.t(t, x, 246, 76)); g.foot("Each one fits inside the doll to its left", "red"); },
+    read: ["People use these four words as if they were the same. They're nested, like wooden dolls.",
+      "# The biggest doll: AI", "Artificial intelligence is the whole field: getting machines to do what would take thinking from a person. It doesn't have to learn. A chess program from the eighties that follows fixed rules counts as well.",
+      "# Inside it: machine learning", "Here nobody writes the rules. You show examples, and the program finds the pattern. Ten thousand mails marked as spam or fine, and it learns to sort the next one. Many business jobs still run on simple models like decision trees. They're quick, cheap, and you can explain them.",
+      "# Inside that: deep learning", "This is machine learning with neural networks of many layers. Early layers of a picture model see edges, later ones see eyes, then faces. Nobody tells it what to look for. It needs lots of data and strong hardware, and it changed how computers see, hear and read.",
+      "# The smallest doll: generative AI", "Most models judge: is this a cat? Generative ones make: draw me a cat. Today's text models use the transformer design. For pictures, diffusion models are common. So the PDF's line that they all rely on transformers is a bit too neat.",
+      "# Why the difference matters", "At work someone will say \"let's use AI\" for a job that needs a simple rule. Start at the outside. Can a plain rule do it? If not, a simple model? Only then something deep. Use a generative model when the output itself is text, code or pictures, or when the input is messy language.",
+      "The smaller the doll, the more it costs to run and the harder it is to explain."],
+    ask: ["Q: Is all AI machine learning?", "No. Rule systems and search count as AI and learn nothing.", "Q: When do you avoid deep learning?", "With little data in tables, or when you must explain each decision. Tree models often win there.", "Q: How do generative and discriminative models differ?", "One learns to make data. The other learns to tell classes apart.", "Say this: I pick the simplest doll that does the job."] },
+];

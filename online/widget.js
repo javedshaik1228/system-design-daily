@@ -27,6 +27,6 @@ async function keep(ctx, ahead) {
 const STEPS = ["box", "frame", "dot", "line", "shape", "icon", "text", "arrow", "venn"];
 const play = steps => g => steps.forEach(([name, ...a]) => {
   if (!STEPS.includes(name) || (name === "icon" && !ICONS[a[0]])) return;
-  if (name === "text") a[5] = FontWeight[a[5]] ?? SemiBold;
+
   g[name](...a.map(x => x ?? undefined));
 });
