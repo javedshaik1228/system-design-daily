@@ -36,7 +36,7 @@ Keep the order of the old entries. The widget counts the days from blog 1, so ne
 
 The code runs only inside the Claude app. It is not an Android Studio project.
 
-## The blogs: 115 so far
+## The blogs: 151 so far
 
 The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
 
@@ -157,3 +157,39 @@ The topics and page numbers come from the PDF "Big Archive System Design 2025" b
 | 113 | Batch or stream? | 351 |
 | 114 | The modular monolith | 353 |
 | 115 | How to debug a slow API | 362 |
+| 116 | Cookies vs sessions | 322 |
+| 117 | Six steps to an AI model | 320 |
+| 118 | API vs SDK | 339 |
+| 119 | How an agent gets it done | 356 |
+| 120 | How an LLM reads text | 364 |
+| 121 | SOLID in a kitchen | 260 |
+| 122 | Concurrent or parallel? | 280 |
+| 123 | IP addresses, decoded | 369 |
+| 124 | Forward or reverse proxy? | 397 |
+| 125 | 5 ways to log in to an API | 403 |
+| 126 | How AirTags are found | 405 |
+| 127 | What is a firewall? | 407 |
+| 128 | How a Java HashMap works | 413 |
+| 129 | Which kind of database? | 417 |
+| 130 | Kafka or RabbitMQ? | 419 |
+| 131 | How does news get to you? | 425 |
+| 132 | 4 numbers for performance | 429 |
+| 133 | Why is Nginx so popular? | 431 |
+| 134 | Debug a network, in order | 433 |
+| 135 | 9 habits for small services | 441 |
+| 136 | REST or GraphQL? | 234 |
+| 137 | From bare metal to containers | 390 |
+| 138 | Modem, router and Wi-Fi | 409 |
+| 139 | The quiet helpers of a network | 378 |
+| 140 | The modern stack, 9 layers | 278 |
+| 141 | Build a small RAG app | 388 |
+| 142 | What an AI agent is made of | 386 |
+| 143 | Reading text as a picture | 373 |
+| 144 | One thing, three cloud names | 392 |
+| 145 | A data pipeline in the cloud | 382 |
+| 146 | Grok 3 on one page | 73 |
+| 147 | Amazon Key: the garage opens | 182 |
+| 148 | How Shopify handles the rush | 198 |
+| 149 | 20 words for system design | 134 |
+| 150 | Six ways to test a system | 216 |
+| 151 | Git commands you'll need | 136 |
