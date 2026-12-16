@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
         painter = Painter.get(this);
         root = new FrameLayout(this);
         setContentView(root);
+        root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10); // 0x10: dark buttons in the navigation bar
         home = home();
         root.addView(home);
         if (saved != null) {
@@ -486,13 +487,13 @@ public class MainActivity extends Activity {
             if (sentences == null) {
                 t = text(parts.optString(i), 18, Painter.INK, painter.semibold);
                 heading(t);
-                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : dp(22)));
+                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : dp(28)));
             } else {
                 StringBuilder all = new StringBuilder();
                 for (int k = 0; k < sentences.length(); k++) all.append(k == 0 ? "" : " ").append(sentences.optString(k));
                 t = text(all.toString(), 16.5f, Painter.TEXT, painter.regular);
                 t.setLineSpacing(0, 1.25f);
-                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : dp(8)));
+                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : dp(14)));
             }
             t.setTextIsSelectable(true);
         }

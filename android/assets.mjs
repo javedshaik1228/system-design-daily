@@ -4,6 +4,7 @@ import vm from "node:vm";
 const out = new URL("./assets/", import.meta.url), root = new URL("../", import.meta.url);
 fs.mkdirSync(out, { recursive: true });
 const list = JSON.parse(fs.readFileSync(new URL("cards/index.json", root)));
+if (process.env.DROP) list.splice(-process.env.DROP); // for the test that fetches new blogs
 const cards = Object.fromEntries(list.map(([id]) => [id, JSON.parse(fs.readFileSync(new URL(`cards/${id}.json`, root)))]));
 fs.writeFileSync(new URL("blogs.json", out), JSON.stringify({ list, cards }));
 // The icons are drawing functions in the built widget. Run each one against a recorder.
