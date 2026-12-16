@@ -52,7 +52,7 @@ const ICONS = {
   mask: d => { fill(d, "M3 16Q14 11 24 17Q34 11 45 16Q45 35 34 35Q27 35 24 28Q21 35 14 35Q3 35 3 16Z", D); fill(d, "M9 22Q14 18 19 23Q14 28 9 22Z", W1); fill(d, "M39 22Q34 18 29 23Q34 28 39 22Z", W1); },
   cart: d => { pen(d, "M4 8L10 8L16 30L38 30", D, 3.4); fill(d, "M12 13L44 13L39 26L16 26Z", O); dot(d, 19, 38, 4, D); dot(d, 35, 38, 4, D); },
   pc: d => { box(d, 4, 6, 40, 28, D, 4); box(d, 8, 10, 32, 20, "#CFDCE9", 2); box(d, 12, 14, 12, 3, B, 1.5); box(d, 12, 20, 20, 3, W1, 1.5); box(d, 20, 34, 8, 6, G, 0); box(d, 12, 39, 24, 4, G, 2); },
-  sign: d => { box(d, 22, 4, 4, 41, "#6B4526", 2); fill(d, "M8 8L34 8L41 14L34 20L8 20Z", B); fill(d, "M40 24L14 24L7 30L14 36L40 36Z", O); },
+  signpost: d => { box(d, 22, 4, 4, 41, "#6B4526", 2); fill(d, "M8 8L34 8L41 14L34 20L8 20Z", B); fill(d, "M40 24L14 24L7 30L14 36L40 36Z", O); },
   bars: d => { box(d, 5, 24, 10, 20, T, 2); box(d, 19, 6, 10, 38, O, 2); box(d, 33, 16, 10, 28, P, 2); },
   horn: d => { fill(d, "M6 18L18 18L38 6L38 42L18 30L6 30Z", R); box(d, 36, 4, 5, 40, "#A83426", 2.5); fill(d, "M11 30L19 30L22 43L14 43Z", D); },
   globe: d => { dot(d, 24, 24, 20, B); pen(d, "M4 24L44 24M24 4L24 44M24 4Q8 24 24 44M24 4Q40 24 24 44M8 13Q24 20 40 13M8 35Q24 28 40 35", "#CFDCE9", 2); },
@@ -103,7 +103,7 @@ const pill = (text, act, m, size, lit = true) => Button(m.height(size), { onClic
 
 const folio = (card, m = M) => card.p ? say("Page " + card.p, 13, Normal, K.soft, m) : null;
 // A switch with 2 halves: the chosen one is a white key on a grey track.
-const segment = (text, act, on, weight) => Box((on ? M.weight(weight).height(32).background(K.ground, RoundedCornerShape(8)) : M.weight(weight).height(32)).selectable(on, act), { contentAlignment: Alignment.Center }, say(text, 15, on ? SemiBold : Normal, K.ink));
+const tabKey = (text, act, on, weight) => Box((on ? M.weight(weight).height(32).background(K.ground, RoundedCornerShape(8)) : M.weight(weight).height(32)).selectable(on, act), { contentAlignment: Alignment.Center }, say(text, 15, on ? SemiBold : Normal, K.ink));
 
 // SCENES. Each card has a picture of its own kind, on a field of 346 x 304. Places stretch with the cell, sizes keep their shape.
 // g: box, line, dot, shape (a path given as steps), icon, text. Words and icons lie over the drawing.
@@ -215,7 +215,7 @@ widget = {
       const body = R < 200 ? 13 : W >= 500 ? 17 : 15, listHigh = H - 2 * E - 2 * 36 - btn - 28, most = Math.max(24, Math.floor(Math.max(2, Math.floor(listHigh * (large ? 0.45 : R < 130 ? 0.8 : 0.34) / (body * 1.3 * F))) * R / (0.54 * body) * 0.86));
       const rows = card[open].flatMap(x => Array.isArray(x) ? joined(x, most).map(text => ["p", text]) : [["h", String(x)]]), tabs = R < 200 ? ["Read", "Q&A"] : ["Read", "Interview"];
       return root(Column(M.fillMaxSize().padding(E),
-        Row(M.fillMaxWidth().heightIn({ min: 36 }), { ...mid, horizontalArrangement: Arrangement.spacedBy(R < 200 ? 4 : 8) }, Row(M.weight(1).background(K.track, RoundedCornerShape(10)).padding(2), segment(tabs[0], action("open", { view: "read" }), open === "read", 1), segment(tabs[1], action("open", { view: "ask" }), open === "ask", 1)), R < 130 ? null : disc("x", "Close the text", action("close"), 36)),
+        Row(M.fillMaxWidth().heightIn({ min: 36 }), { ...mid, horizontalArrangement: Arrangement.spacedBy(R < 200 ? 4 : 8) }, Row(M.weight(1).background(K.track, RoundedCornerShape(10)).padding(2), tabKey(tabs[0], action("open", { view: "read" }), open === "read", 1), tabKey(tabs[1], action("open", { view: "ask" }), open === "ask", 1)), R < 130 ? null : disc("x", "Close the text", action("close"), 36)),
         Spacer(M.height(12)),
         LazyColumn(M.weight(1).fillMaxWidth(), item({ key: open + i + "t" }, Column(M.padding({ bottom: 16 }), { verticalArrangement: Arrangement.spacedBy(4) }, title(R < 200 ? 17 : 20), say((card.p ? "PDF page " + card.p + " · " : "") + (i + 1) + " of " + N, 13, Normal, K.soft, M, { maxLines: 3 }))),
           itemsIndexed(rows, { key: k => open + i + "r" + k }, (k, [kind, text]) => Box(M.fillMaxWidth().padding({ top: kind === "h" && k ? 8 : 0, bottom: kind === "h" ? 4 : 12 }), say(text, body, kind === "h" ? SemiBold : Normal, K.ink, M, { maxLines: 30, lineHeight: Math.round(body * 1.36) })))),

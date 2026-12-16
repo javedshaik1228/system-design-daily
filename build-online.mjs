@@ -31,7 +31,7 @@ for (const name of fs.readdirSync(new URL("topics/", here)).filter(x => x.endsWi
 const tidy = x => typeof x === "number" ? Math.round(x * 10) / 10 : Array.isArray(x) ? x.map(tidy) : x;
 const record = draw => {
   const steps = [], g = { s: 1, sx: 1, sy: 1 };
-  for (const name of ["box", "frame", "dot", "line", "shape", "icon", "text", "arrow", "venn"]) g[name] = (...a) => { steps.push([name, ...tidy(a)]); };
+  for (const name of ["box", "frame", "dot", "line", "shape", "icon", "text", "arrow", "venn"]) g[name] = (...a) => { steps.push([name, ...tidy(a)].map(x => x === "sign" ? "signpost" : x)); };
   draw(g);
   return restyle(steps);
 };
@@ -39,7 +39,7 @@ const record = draw => {
 // 3. Test each blog.
 // A heading stays a text, a paragraph becomes the list of its sentences.
 const sentences = list => list.map(x => x.startsWith("# ") ? x.slice(2) : x.split(/(?<=[.?!:]["']?) (?=["'A-Z0-9])/));
-const iconText = read("engine/top.js") + read("engine/extra-icons.js") + read("online/icons.js");
+const iconText = read("engine/top.js") + read("engine/extra-icons.js").replace("  sign:", "  signpost:") + read("online/icons.js");
 const icons = new Set([...iconText.matchAll(/^  (\w+): d =>/gm)].map(m => m[1]).concat("house2", "house3")), faults = [], seen = new Set(), titles = new Set();
 const linesOf = (text, size, width) => { const most = Math.floor(width / (size * (size > 13 ? 0.52 : 0.49))); let n = 1, at = 0; for (const w of text.split(" ")) { if (at && at + 1 + w.length > most) { n++; at = w.length; } else at += (at ? 1 : 0) + w.length; } return n; };
 const words = list => list.join(" ").split(/\s+/).length;
@@ -53,7 +53,7 @@ for (const b of blogs) {
   if (b.t.length > 27) bad(`the title has ${b.t.length} letters, 27 at most`);
   if (b.t.split(" ").some(x => x.length > 12)) bad("a word of the title has over 12 letters");
   for (const x of sentences([...b.read, ...b.ask]).flat()) if (x.length > 230) bad(`a sentence has ${x.length} letters: ${x.slice(0, 50)}`);
-  if (b.lanes.length !== 3 || b.lanes.some(l => !["blue", "amber", "green", "pink"].includes(l[1]) || !icons.has(l[2]))) bad("lanes");
+  if (b.lanes.length !== 3 || b.lanes.some(l => !["blue", "amber", "green", "pink"].includes(l[1]) || !icons.has(l[2] === "sign" ? "signpost" : l[2]))) bad("lanes");
   if (b.lanes.some(l => l[0].length > 30)) bad("a lane has over 30 letters");
   for (const [name, ...a] of b.steps) {
     if (name === "icon" && !icons.has(a[0])) bad("no icon " + a[0]);
@@ -66,7 +66,7 @@ for (const b of blogs) {
 }
 if (faults.length) { console.log(faults.join("\n")); if (!process.argv.includes("--only")) process.exit(1); }
 
-const dataOf = b => ({ t: b.t, p: b.p, idea: b.idea.replace(/([^.])\.$/, "$1"), lanes: b.lanes, draw: b.steps, read: sentences(b.read), ask: sentences(b.ask) });
+const dataOf = b => ({ t: b.t, p: b.p, idea: b.idea.replace(/([^.])\.$/, "$1"), lanes: b.lanes.map(l => [l[0], l[1], l[2] === "sign" ? "signpost" : l[2]]), draw: b.steps, read: sentences(b.read), ask: sentences(b.ask) });
 const version = b => crypto.createHash("sha256").update(JSON.stringify(dataOf(b))).digest("hex").slice(0, 6);
 const list = blogs.map(b => [b.id, b.t, version(b)]);
 
@@ -75,12 +75,12 @@ const widget = starters => {
   let top = read("engine/top.js");
   top = top.slice(top.indexOf("const DAY")).replace(/^const placeOf.*\n/m, "");
   const at = top.indexOf("\n};\nconst picture");
-  top = top.slice(0, at) + "\n" + read("engine/extra-icons.js") + read("online/icons.js") + "};" + top.slice(at + 3);
+  top = top.slice(0, at) + "\n" + read("engine/extra-icons.js").replace("  sign:", "  signpost:") + read("online/icons.js") + "};" + top.slice(at + 3);
   // The icons take the inks of the guide, the card its paper and ink.
   const split = top.indexOf("// COLORS"); top = top.slice(0, split).replace(/#[0-9A-Fa-f]{6}/g, iconInk) + top.slice(split);
   top = top.replace(/^const K = .*$/m, read("online/card.js").trimEnd()).replace(/^const LANE = .*\n/m, "");
   // card.js uses say(), so its helpers stand after it.
-  const card = top.match(/^const folio[\s\S]*?^const segment.*$/m)[0]; top = top.replace(card + "\n", "").replace("// SCENES.", card + "\n\n// SCENES.");
+  const card = top.match(/^const folio[\s\S]*?^const tabKey.*$/m)[0]; top = top.replace(card + "\n", "").replace("// SCENES.", card + "\n\n// SCENES.");
   top = top.replace("    dot: (x, y, r, color)", read("online/venn.js").replace(/#[0-9A-Fa-f]{6}/g, inkOf) + "    dot: (x, y, r, color)");
   return [
     "// System design blogs with a drawing each, a long read and an interview view. The first stand here, the others come from the repo.",
