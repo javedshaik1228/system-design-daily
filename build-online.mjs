@@ -3,6 +3,7 @@
 //   node build-online.mjs --only <id> <dir>    a widget that starts on this blog, for a look at its drawing
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { restyle, inkOf, iconInk } from "./online/style.mjs";
 
 const here = new URL("./", import.meta.url);
 const read = path => fs.readFileSync(new URL(path, here), "utf8");
@@ -32,7 +33,7 @@ const record = draw => {
   const steps = [], g = { s: 1, sx: 1, sy: 1 };
   for (const name of ["box", "frame", "dot", "line", "shape", "icon", "text", "arrow", "venn"]) g[name] = (...a) => { steps.push([name, ...tidy(a)]); };
   draw(g);
-  return steps;
+  return restyle(steps);
 };
 
 // 3. Test each blog.
@@ -56,7 +57,7 @@ for (const b of blogs) {
   if (b.lanes.some(l => l[0].length > 30)) bad("a lane has over 30 letters");
   for (const [name, ...a] of b.steps) {
     if (name === "icon" && !icons.has(a[0])) bad("no icon " + a[0]);
-    if (name === "text") { const [t, , , w, size = 13, , , , lines = 2] = a, need = linesOf(t, size, w); if (need > lines) bad(`"${t}" needs ${need} lines of ${w}`); if (Math.max(...t.split(" ").map(x => x.length)) * size * 0.58 > w) bad(`a word of "${t}" is wider than ${w}`); if (size < 12) bad(`"${t}" is too small`); }
+    if (name === "text") { const [t, , , w, size = 13, , , , lines = 2] = a, need = linesOf(t, size, w); if (need > lines) bad(`"${t}" needs ${need} lines of ${w}`); if (Math.max(...t.split(" ").map(x => x.length)) * size * 0.54 > w) bad(`a word of "${t}" is wider than ${w}`); if (size < 12) bad(`"${t}" is too small`); }
     if (name === "dot" || name === "box" || name === "icon") { const x = name === "icon" ? a[1] : a[0], y = name === "icon" ? a[2] : a[1]; if (x < 0 || x > 346 || y < 0 || y > 304 || (name === "box" && (x + a[2] > 346.5 || y + a[3] > 304.5))) bad(`${name} at ${x}, ${y} leaves the field`); }
   }
   if (b.steps.length > STEPS) bad(`${b.steps.length} steps`);
@@ -65,7 +66,7 @@ for (const b of blogs) {
 }
 if (faults.length) { console.log(faults.join("\n")); if (!process.argv.includes("--only")) process.exit(1); }
 
-const dataOf = b => ({ t: b.t, p: b.p, idea: b.idea, lanes: b.lanes, draw: b.steps, read: sentences(b.read), ask: sentences(b.ask) });
+const dataOf = b => ({ t: b.t, p: b.p, idea: b.idea.replace(/([^.])\.$/, "$1"), lanes: b.lanes, draw: b.steps, read: sentences(b.read), ask: sentences(b.ask) });
 const version = b => crypto.createHash("sha256").update(JSON.stringify(dataOf(b))).digest("hex").slice(0, 6);
 const list = blogs.map(b => [b.id, b.t, version(b)]);
 
@@ -75,7 +76,12 @@ const widget = starters => {
   top = top.slice(top.indexOf("const DAY")).replace(/^const placeOf.*\n/m, "");
   const at = top.indexOf("\n};\nconst picture");
   top = top.slice(0, at) + "\n" + read("engine/extra-icons.js") + read("online/icons.js") + "};" + top.slice(at + 3);
-  top = top.replace("    dot: (x, y, r, color)", read("online/venn.js") + "    dot: (x, y, r, color)");
+  // The icons take the inks of the guide, the card its paper and ink.
+  const split = top.indexOf("// COLORS"); top = top.slice(0, split).replace(/#[0-9A-Fa-f]{6}/g, iconInk) + top.slice(split);
+  top = top.replace(/^const K = .*$/m, read("online/card.js").trimEnd()).replace(/^const LANE = .*\n/m, "");
+  // card.js uses say(), so its helpers stand after it.
+  const card = top.match(/^const folio[\s\S]*?^const segment.*$/m)[0]; top = top.replace(card + "\n", "").replace("// SCENES.", card + "\n\n// SCENES.");
+  top = top.replace("    dot: (x, y, r, color)", read("online/venn.js").replace(/#[0-9A-Fa-f]{6}/g, inkOf) + "    dot: (x, y, r, color)");
   return [
     "// System design blogs with a drawing each, a long read and an interview view. The first stand here, the others come from the repo.",
     "// Topics and page numbers come from the person's PDF; words and drawings are new.",

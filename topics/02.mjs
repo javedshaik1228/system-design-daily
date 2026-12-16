@@ -3,8 +3,12 @@ export default [
   { id: "login-words", t: "6 ways to stay logged in", p: 36, idea: "Who remembers you: the server or your pocket?",
     lanes: [["Session: server remembers", "blue", "server"], ["Token: you carry proof", "amber", "ticket"], ["SSO: one login for all", "green", "key"]],
     draw: g => {
-      g.box(0, 0, 346, 304, "#FFE3E8", 14); g.text("What is in your wallet?", 173, 18, 300, 17, "Bold", "#96253A", "c", 1);
-      [["Session", "A cloakroom number", "ticket", "#D5E2FF", "#1F459E"], ["Token", "A signed pass", "seal", "#FFE5B0", "#7A4700"], ["JWT", "A pass anyone can read", "idcard", "#E9DDFF", "#47248F"], ["SSO", "One key, many doors", "key", "#C9EDD8", "#0E5C3C"], ["OAuth 2.0", "A key for 1 room only", "lock", "#FFD9BC", "#6B2A05"], ["QR code", "Your phone vouches", "phone", "#DDF0FF", "#1F459E"]].forEach(([t, what, icon, c, deep], i) => { const x = 8 + (i % 2) * 168, y = 38 + Math.floor(i / 2) * 88; g.box(x, y, 162, 80, c, 12); g.icon(icon, x + 30, y + 40, 42); g.text(t, x + 58, y + 22, 102, 15, "Bold", deep, "l", 1); g.text(what, x + 58, y + 53, 100, 13, "Medium", INK, "l", 2); });
+      g.box(0, 0, 346, 304, "#F7E7DA", 14); g.text("What is in your wallet?", 173, 20, 300, 17, "Bold", "#6B4526", "c", 1);
+      const card = (x, y, w, c, t, what, ink = INK) => { g.box(x, y, w, 110, c, 10); g.text(t, x + 12, y + 17, w - 20, 15, "SemiBold", ink, "l", 1); g.text(what, x + 12, y + 38, w - 16, 13, "Medium", ink, "l", 1); };
+      card(30, 42, 136, "#8FB3DC", "Session", "a cloak number"); card(180, 42, 136, "#DCA23A", "Token", "a signed pass"); card(20, 94, 146, "#B7A8D6", "JWT", "a readable pass"); card(180, 94, 146, "#8CBF9F", "OAuth 2.0", "key to 1 room");
+      g.box(6, 146, 334, 150, "#6B4526", 16); g.box(170, 146, 6, 150, "#1F2A3A", 0); g.frame(14, 154, 148, 134, "#DCA23A", 10, 1.4, [5, 5]); g.frame(184, 154, 148, 134, "#DCA23A", 10, 1.4, [5, 5]);
+      g.icon("key", 58, 190, 56); g.text("SSO", 122, 184, 60, 15, "SemiBold", WHITE, "c", 1); g.text("one key, many doors", 88, 246, 130, 13, "Medium", WHITE, "c", 2);
+      g.icon("phone", 222, 194, 60); g.text("QR code", 286, 184, 72, 15, "SemiBold", WHITE, "c", 1); g.text("your phone vouches for you", 258, 246, 130, 13, "Medium", WHITE, "c", 2);
     },
     read: ["HTTP forgets you after every request. So each site needs a way to know that you are still you. The words for this get mixed up all the time. Here is a simple test: who keeps the memory?",
       "# The server keeps it: sessions", "You log in and the server writes down who you are. Your browser gets a cookie with a number, like a ticket from a cloakroom. The number means nothing by itself. The server looks it up each time.", "The good part: the server can end a session at once. The hard part: with many servers they all need to share that list.",
@@ -20,7 +24,7 @@ export default [
     draw: g => {
       g.box(0, 0, 346, 304, "#E4F0FF", 14); g.text("TikTok's big repo, before and after Sparo", 173, 18, 336, 15, "Bold", "#1F459E", "c", 1);
       [["Clone", "40 min", 1, "2 min", 0.05], ["Checkout", "90 s", 1, "30 s", 0.333], ["Status", "7 s", 1, "1 s", 0.143], ["Commit", "15 s", 1, "11 s", 0.733]].forEach(([t, a, av, b, bv], i) => { const y = 36 + i * 54; g.text(t, 12, y + 24, 70, 13, "Bold", INK, "l", 1); g.box(82, y + 2, 190 * av, 20, "#8B98AD", 6); g.text(a, 280, y + 12, 62, 13, "SemiBold", INK, "l", 1); g.box(82, y + 26, Math.max(8, 190 * bv), 20, "#12A594", 6); g.text(b, 280, y + 36, 62, 13, "Bold", "#0B5743", "l", 1); });
-      g.box(0, 254, 346, 50, "#C9E0FF", 14); g.icon("snail", 40, 278, 38); g.text("grey: plain Git", 64, 279, 104, 13, "SemiBold", INK, "l", 1); g.icon("rocket", 200, 278, 36); g.text("green: Sparo", 222, 279, 110, 13, "Bold", "#0B5743", "l", 1);
+      g.box(0, 254, 346, 50, "#C9E0FF", 14); g.icon("snail", 40, 278, 38); g.text("grey: plain Git, green: Sparo", 173, 279, 200, 13, "SemiBold", INK, "c", 1); g.icon("rocket", 306, 278, 36);
     },
     read: ["A monorepo puts many projects in one repository. Web app, shared buttons, tools: all side by side. Some of the biggest companies work this way.",
       "# Why anyone does it", "Sharing is easy, because the shared code is right there. One change can update a button and every page that uses it, in a single commit. Everybody uses the same versions. And you can search the whole code base at once.",
@@ -55,10 +59,10 @@ export default [
   { id: "deepseek-r1", t: "DeepSeek R1 on one page", p: 38, idea: "A huge model that wakes only a small part.",
     lanes: [["671 billion parameters", "blue", "brain"], ["37 billion awake", "amber", "bolt"], ["Learns by trial and score", "green", "seal"]],
     draw: g => {
-      g.box(0, 0, 346, 304, "#14284B", 14); g.dot(304, 36, 18, "#F6E7B4"); g.dot(296, 31, 16, "#14284B"); [[22, 24], [64, 44], [112, 20], [236, 26], [334, 78]].forEach(([x, y]) => g.dot(x, y, 1.8, "#BFD3FF"));
+      g.box(0, 0, 346, 304, "#1F2A3A", 14); g.dot(304, 36, 18, "#F6E7B4"); g.dot(296, 31, 16, "#1F2A3A"); [[22, 24], [64, 44], [112, 20], [236, 26], [334, 78]].forEach(([x, y]) => g.dot(x, y, 1.8, "#BFD3FF"));
       g.text("671 billion parameters", 150, 46, 240, 15, "Bold", WHITE, "c", 1);
-      g.box(40, 66, 266, 168, "#2C4677", 6); for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) { const on = (r === 1 && c === 6) || (r === 2 && c === 2); g.box(50 + c * 28, 76 + r * 39, 20, 28, on ? "#F6BE37" : "#1B3260", 3); }
-      g.box(0, 234, 346, 70, "#0D1B36", 14); g.box(0, 234, 346, 16, "#0D1B36", 0);
+      g.box(40, 66, 266, 168, "#2A5298", 6); for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) { const on = (r === 1 && c === 6) || (r === 2 && c === 2); g.box(50 + c * 28, 76 + r * 39, 20, 28, on ? "#F6BE37" : "#1F2A3A", 3); }
+      g.box(0, 234, 346, 70, "#1F2A3A", 14); g.box(0, 234, 346, 16, "#1F2A3A", 0);
       g.text("Only 37 billion work on each word", 173, 256, 320, 15, "Bold", "#F6D37A", "c", 1); g.text("2 of 36 windows are lit: about 1 in 18", 173, 281, 320, 13, "SemiBold", "#DCE7FF", "c", 1);
     },
     read: ["In January 2025 a Chinese lab released DeepSeek R1, and its app went to the top of the download charts. The surprise wasn't only that it reasoned well. It was the price that people quoted: about 6 million dollars for the final training run.",
@@ -93,7 +97,7 @@ export default [
       g.shape([[70, 76], [78, 50], [106, 36], [134, 44], [160, 22], [200, 22], [222, 42], [252, 38], [274, 56], [278, 82], [262, 98], [86, 98]], WHITE); g.text("GitHub", 174, 54, 160, 17, "Bold", "#1F459E", "c", 1); g.text("a place: reviews, issues, team", 174, 80, 196, 13, "SemiBold", INK, "c", 1);
       g.arrow(128, 176, 128, 108, "#12A594", 5); g.text("push", 92, 144, 56, 15, "Bold", "#0B5743", "c", 1); g.arrow(218, 108, 218, 176, "#F2803A", 5); g.text("pull", 254, 144, 56, 15, "Bold", "#8C3B0A", "c", 1);
       g.box(50, 184, 246, 88, "#25324B", 10); g.box(60, 193, 226, 70, "#FFE7BD", 5); g.shape([[34, 284], [312, 284], [296, 272], [50, 272]], "#8B98AD");
-      g.text("Git", 100, 212, 70, 17, "Bold", "#7A4700", "c", 1); g.text("a tool on your machine", 108, 242, 86, 13, "SemiBold", INK, "c", 2);
+      g.text("Git", 100, 212, 70, 17, "Bold", "#7A4700", "c", 1); g.text("on your machine", 112, 242, 92, 13, "SemiBold", INK, "c", 2);
       g.line([[166, 240], [272, 240]], "#F2803A", 4); g.line([[190, 240], [206, 214], [238, 214], [254, 240]], "#12A594", 4); [[166, 240], [190, 240], [222, 240], [254, 240], [272, 240]].forEach(([x, y]) => g.dot(x, y, 6, "#F2803A")); [[206, 214], [238, 214]].forEach(([x, y]) => g.dot(x, y, 6, "#12A594"));
     },
     read: ["People say \"put it on Git\" and mean GitHub. The names are close, but one is a tool and the other is a place.",

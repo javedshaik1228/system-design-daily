@@ -63,7 +63,7 @@ const SCENES = {
     [[126, 130], [204, 150], [126, 200], [204, 216], [204, 118]].forEach(([x, y]) => g.box(x, y, 15, 7, "#B98D5B", 1.5));
     g.box(146, 140, 54, 112, "#5B3A1B", 24); g.box(146, 200, 54, 52, "#5B3A1B", 0); g.icon("shield", 173, 196, 48);
     g.box(110, 88, 126, 28, "#FFFFFF", 6); g.text("API gateway", 173, 102, 120, 15, Bold, INK, "c", 1);
-    g.icon("phone", 30, 250, 44); g.icon("laptop", 80, 254, 46); g.icon("robot", 52, 166, 52); g.box(8, 106, 88, 26, RED, 6); g.text("Too many!", 52, 119, 86, 13, Bold, "#FFFFFF", "c", 1);
+    g.icon("phone", 30, 250, 44); g.icon("laptop", 80, 254, 46); g.icon("robot", 52, 166, 52); g.box(8, 106, 88, 26, RED, 6); g.text("Too many", 52, 119, 86, 13, Bold, "#FFFFFF", "c", 1);
     g.icon("house", 262, 151, 46); g.icon("house2", 317, 151, 46); g.icon("house3", 290, 247, 48); g.text("Orders", 262, 118, 58, 13, SemiBold, INK, "c", 1); g.text("Users", 317, 118, 56, 13, SemiBold, INK, "c", 1); g.text("Payments", 290, 288, 80, 13, SemiBold, INK, "c", 1);
     g.text("Mobile and web", 62, 288, 110, 13, SemiBold, INK, "c", 1); g.text("Who are you? How often? Where to?", 130, 30, 240, 13, Bold, "#1F459E", "c", 1);
   },

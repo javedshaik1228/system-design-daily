@@ -77,7 +77,7 @@ export default [
   { id: "iac", t: "Servers built from a file", p: 20, idea: "Write the servers down. Let a tool build them.",
     lanes: [["Write what you want", "blue", "pencil"], ["A tool builds it", "green", "gear"], ["Git keeps the history", "amber", "book"]],
     draw: g => {
-      g.box(0, 0, 346, 304, "#1F4F8F", 14); for (let x = 22; x < 346; x += 24) g.line([[x, 0], [x, 304]], "#2C60A6", 1); for (let y = 22; y < 304; y += 24) g.line([[0, y], [346, y]], "#2C60A6", 1);
+      g.box(0, 0, 346, 304, "#1F4F8F", 14); for (let x = 22; x < 346; x += 24) g.line([[x, 0], [x, 304]], "#8FB3DC", 0.4); for (let y = 22; y < 304; y += 24) g.line([[0, y], [346, y]], "#8FB3DC", 0.4);
       g.text("The plan", 80, 22, 140, 17, "Bold", WHITE, "c", 1); g.text("The real thing", 262, 22, 150, 17, "Bold", WHITE, "c", 1);
       g.frame(26, 54, 108, 66, "#BFE0FF", 4, 2, [6, 5]); g.text("2 servers", 80, 87, 104, 13, "Bold", WHITE, "c", 1); g.frame(26, 140, 108, 66, "#BFE0FF", 4, 2, [6, 5]); g.text("1 database", 80, 173, 104, 13, "Bold", WHITE, "c", 1);
       g.line([[80, 120], [80, 140]], "#BFE0FF", 2, [4, 4]);

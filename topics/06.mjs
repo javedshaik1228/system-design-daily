@@ -58,7 +58,7 @@ export default [
     lanes: [["Clear in and out", "blue", "browser"], ["Versions and links", "amber", "layers"], ["Limits protect it", "green", "shield"]],
     draw: g => {
       g.box(0, 0, 346, 304, "#DDEBFA", 14); g.shape([[12, 80], [173, 14], [334, 80]], "#E9D3A6"); g.box(12, 80, 322, 18, "#D2B57C", 2); g.text("A good API", 173, 60, 160, 17, "Bold", "#5E3A0A", "c", 1);
-      [["In, out", "browser"], ["Style", "puzzle"], ["Links", "split"], ["Versions", "layers"], ["Limits", "hourglass"]].forEach(([t, icon], i) => { const x = 16 + i * 64; g.box(x, 98, 58, 10, "#D2B57C", 2); g.box(x + 5, 108, 48, 128, "#FFF6E0", 0); [13, 24, 35].forEach(q => g.box(x + 5 + q - 1, 112, 2, 120, "#EBD9B4", 0)); g.box(x + 7, 134, 44, 44, "#FFF6E0", 4); g.icon(icon, x + 29, 154, 36); g.text(t, x + 29, 208, 62, 12, "Bold", "#5E3A0A", "c", 1); g.box(x, 236, 58, 10, "#D2B57C", 2); });
+      [["In, out", "browser"], ["Style", "puzzle"], ["Links", "split"], ["Versions", "layers"], ["Limits", "hourglass"]].forEach(([t, icon], i) => { const x = 16 + i * 64; g.box(x, 98, 58, 10, "#D2B57C", 2); g.box(x + 5, 108, 48, 128, "#FFF6E0", 0); [13, 24, 35].forEach(q => g.box(x + 5 + q - 1, 112, 2, 120, "#EBD9B4", 0)); g.box(x + 7, 134, 44, 44, "#FFF6E0", 4); g.icon(icon, x + 29, 154, 36); g.box(x + 1, 198, 56, 20, "#FFF6E0", 0); g.text(t, x + 29, 208, 62, 12, "Bold", "#5E3A0A", "c", 1); g.box(x, 236, 58, 10, "#D2B57C", 2); });
       g.box(6, 246, 334, 16, "#C29F5F", 2); g.box(0, 262, 346, 42, "#A7D694", 14); g.box(0, 258, 346, 16, "#A7D694", 0); g.text("Take one away and the roof comes down", 173, 284, 330, 13, "Bold", "#27500A", "c", 1);
     },
     read: ["An API is a promise to people whom you'll never meet. They can't ask you what you meant. Five things decide whether they will thank you or curse you.",
@@ -74,7 +74,7 @@ export default [
     lanes: [["Registers: in the hand", "pink", "bolt"], ["Cache and RAM: the desk", "amber", "chip"], ["Disk: the cellar", "blue", "server"]],
     draw: g => {
       g.box(0, 0, 346, 304, "#EFE8FF", 14); g.text("If 1 step of the chip took 1 second", 173, 18, 330, 15, "Bold", "#47248F", "c", 1);
-      const levels = [["CPU", "#E5636E", "registers: 1 second"], ["L1, L2", "#F2A05F", "cache: a few seconds"], ["RAM", "#F6C945", "about 5 minutes"], ["SSD", "#8FD6A8", "about 3 days"], ["Hard disk", "#7FA3F2", "about 1 year"]];
+      const levels = [["CPU", "#A83426", "registers: 1 second"], ["L1, L2", "#F2A05F", "cache: a few seconds"], ["RAM", "#F6C945", "about 5 minutes"], ["SSD", "#8FD6A8", "about 3 days"], ["Hard disk", "#7FA3F2", "about 1 year"]];
       levels.forEach(([t, c, time], i) => { const y = 40 + i * 48, a = i * 16, b = (i + 1) * 16; g.shape([[88 - a, y], [88 + a, y], [88 + b, y + 44], [88 - b, y + 44]].map(([x, q]) => [Math.max(6, Math.min(170, x)), q]), c); if (i > 1) g.text(t, 88, y + 24, 110, 13, "Bold", INK, "c", 1); g.line([[92 + b - 4, y + 24], [182, y + 24]], "#A99BCB", 1.6, [3, 4]); g.text(time, 188, y + 24, 152, 13, "SemiBold", INK, "l", 1); });
       g.text("Up: faster, smaller, more expensive", 173, 291, 330, 13, "Bold", "#47248F", "c", 1);
     },
@@ -89,11 +89,15 @@ export default [
   { id: "k8s-scaling", t: "4 ways to scale Kubernetes", p: 172, idea: "More pods, bigger pods, more machines.",
     lanes: [["HPA: more pods", "blue", "layers"], ["VPA: bigger pods", "amber", "parcel"], ["More machines", "green", "server"]],
     draw: g => {
-      const cup = (x, y, w, h, c) => { g.shape([[x - w / 2, y - h], [x + w / 2, y - h], [x + w / 2 - w * 0.12, y], [x - w / 2 + w * 0.12, y]], c); g.box(x - w / 2 - 2, y - h - 4, w + 4, 6, WHITE, 3); };
-      [[0, 0, "#D5E2FF", "#1F459E", "HPA", "more cups"], [176, 0, "#FFE5B0", "#7A4700", "VPA", "a bigger cup"], [0, 155, "#C9EDD8", "#0E5C3C", "Cluster scaler", "more tables"], [176, 155, "#E9DDFF", "#47248F", "Predictive", "before the rush"]].forEach(([x, y, c, deep, t, what]) => { g.box(x, y, 170, 149, c, 14); g.text(t, x + 85, y + 18, 160, 15, "Bold", deep, "c", 1); g.text(what, x + 85, y + 132, 160, 13, "SemiBold", INK, "c", 1); });
-      cup(30, 104, 30, 40, "#3B6FF5"); g.arrow(52, 84, 68, 84, "#1F459E", 3); [88, 120, 152].forEach(x => cup(x, 104, 28, 40, "#3B6FF5")); cup(206, 104, 28, 34, "#F2803A"); g.arrow(230, 84, 250, 84, "#7A4700", 3); cup(294, 106, 58, 64, "#F2803A");
-      const table = x => { g.box(x, 236, 64, 7, "#8A5A2B", 2); g.box(x + 6, 243, 5, 24, "#8A5A2B", 0); g.box(x + 53, 243, 5, 24, "#8A5A2B", 0); cup(x + 18, 236, 20, 28, "#12A594"); cup(x + 46, 236, 20, 28, "#12A594"); }; table(12); table(94);
-      g.icon("calendar", 208, 222, 46); g.arrow(236, 222, 254, 222, "#47248F", 3); [274, 300, 326].forEach(x => cup(x, 244, 20, 30, "#8A5CF0"));
+      g.box(0, 0, 346, 304, "#E7EFE4", 14); g.text("8 a.m. and the line gets longer", 173, 20, 320, 15, "Bold", "#256B56", "c", 1);
+      const cup = (x, y, w, h, c) => { g.shape([[x - w / 2, y - h], [x + w / 2, y - h], [x + w * 0.38, y], [x - w * 0.38, y]], c); g.box(x - w / 2 - 2, y - h - 5, w + 4, 7, WHITE, 3); };
+      g.box(8, 38, 106, 62, "#1F2A3A", 8); g.icon("calendar", 28, 68, 28); g.text("Plan for 8: predict", 78, 69, 66, 12, "Medium", WHITE, "c", 2);
+      [146, 176, 206].forEach(x => cup(x, 136, 24, 34, "#2A5298")); cup(290, 136, 60, 76, "#A83426");
+      g.text("HPA: more cups", 176, 84, 112, 13, "SemiBold", "#2A5298", "c", 1); g.text("VPA: a bigger cup", 284, 44, 118, 13, "SemiBold", "#A83426", "c", 1);
+      g.box(120, 136, 218, 12, "#6B4526", 3); g.box(128, 148, 202, 48, "#DCA23A", 0); g.text("the counter = 1 machine", 229, 172, 196, 13, "Medium", INK, "c", 1);
+      g.icon("user", 24, 176, 44); g.icon("user", 62, 176, 44); g.icon("user", 100, 176, 44); g.box(0, 196, 346, 4, "#8CBF9F", 0);
+      [[20, "#DCA23A"], [130, "#DCA23A"]].forEach(([x, c]) => { g.box(x, 238, 96, 8, "#6B4526", 3); g.box(x + 6, 246, 84, 30, c, 0); [26, 48, 70].forEach(q => cup(x + q, 238, 16, 20, "#2A5298")); }); g.text("+", 123, 246, 20, 17, "SemiBold", INK, "c", 1);
+      g.text("Cluster scaler: more counters", 286, 248, 108, 13, "SemiBold", "#256B56", "c", 2); g.text("Cups take seconds, counters take minutes", 173, 291, 330, 13, "Medium", INK, "c", 1);
     },
     read: ["A café at eight in the morning: the line gets longer. What do you do? Get out more cups, use bigger cups, put up more tables, or look at the calendar and prepare before eight. Kubernetes has a tool for each.",
       "# HPA: more pods", "The Horizontal Pod Autoscaler watches a number, for example processor load. You say: keep it around 60 percent. If it climbs, HPA starts more copies, and later takes them away again.", "It's the first choice for web services without state. Processor load isn't always the right number, though. A worker that empties a queue should scale by the length of the queue.",

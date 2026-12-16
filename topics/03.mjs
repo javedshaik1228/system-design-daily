@@ -4,9 +4,9 @@ export default [
     lanes: [["Index: find it faster", "blue", "search"], ["Split: shards", "amber", "puzzle"], ["Copy: replicas", "green", "layers"]],
     draw: g => {
       g.box(0, 0, 346, 304, "#E0F5F1", 14); g.box(8, 8, 330, 30, "#12806B", 10); g.text("The database pharmacy", 173, 23, 300, 15, "Bold", WHITE, "c", 1);
-      const bottle = (x, y, c, cap, t, what) => { g.box(x + 28, y, 44, 14, cap, 4); g.box(x + 12, y + 16, 76, 78, c, 12); g.box(x + 12, y + 34, 76, 36, WHITE, 0); g.text(t, x + 50, y + 52, 76, 13, "Bold", INK, "c", 1); g.text(what, x + 50, y + 108, 104, 13, "SemiBold", "#0B3B35", "c", 1); };
+      const bottle = (x, y, c, cap, t, what) => { g.box(x + 28, y, 44, 14, cap, 4); g.box(x + 12, y + 16, 76, 78, c, 12); g.box(x + 12, y + 34, 76, 36, WHITE, 0); g.text(t, x + 50, y + 52, 76, 13, "Bold", INK, "c", 1); g.text(what, x + 50, y + 106, 104, 13, "SemiBold", "#0B3B35", "c", 1); };
       bottle(8, 46, "#5B8DF6", "#1F459E", "Index", "slow searches"); bottle(122, 46, "#F2A05F", "#8C3B0A", "Shards", "too much data"); bottle(236, 46, "#E98A8F", "#96253A", "Flatten", "too many joins");
-      g.box(8, 164, 330, 8, "#B97A3D", 2); bottle(64, 178, "#8FD6A8", "#0E5C3C", "Replicas", "too many reads"); bottle(180, 178, "#B79CF6", "#47248F", "Locking", "clashing writes"); g.box(8, 294, 330, 8, "#B97A3D", 2);
+      g.box(8, 168, 330, 6, "#B97A3D", 2); bottle(64, 178, "#8FD6A8", "#0E5C3C", "Replicas", "too many reads"); bottle(180, 178, "#B79CF6", "#47248F", "Locking", "clashing writes"); g.box(8, 297, 330, 6, "#B97A3D", 2);
     },
     read: ["\"The database is slow\" is like \"my stomach hurts\". It can mean many things, and the wrong pill makes it worse. So look first.",
       "# Take the temperature", "Four numbers matter: how long queries run, how many you handle per second, how long a user waits, and how busy disk, memory and processor are. Turn on the slow query log. Very often a handful of queries cause most of the pain.", "Also ask what kind of work it is. Mostly reads, mostly writes, or both fighting? Big rows or tiny ones? Must every read be fresh?",
@@ -43,7 +43,7 @@ export default [
       g.icon("spy", 44, 92, 62); g.icon("user", 304, 92, 62); g.icon("search", 262, 102, 40);
       const art = (x, y, round) => { g.box(x, y, 66, 62, "#B97A3D", 4); g.box(x + 6, y + 6, 54, 50, "#BFE0FF", 1); if (round === 1) { g.line([[x + 12, y + 40], [x + 24, y + 18], [x + 36, y + 44], [x + 52, y + 20]], "#C7303B", 4); } else { g.box(x + 6, y + 40, 54, 16, "#7CC48A", 0); g.shape([[x + 16, y + 42], [x + 32, y + 20], [x + 50, y + 42]], "#8B98AD"); g.dot(x + 48, y + 16, 5, "#F6BE37"); } };
       art(84, 68, 1); art(84, 148, 2); g.text("round 1", 44, 148, 70, 13, "SemiBold", "#96253A", "c", 1); g.text("round 9,000", 44, 186, 78, 13, "SemiBold", "#96253A", "c", 2);
-      g.box(186, 142, 150, 32, WHITE, 8); g.text("Fake! Easy.", 261, 158, 140, 13, "Bold", "#C7303B", "c", 1); g.box(186, 184, 150, 32, WHITE, 8); g.text("Hmm. 50 to 50.", 261, 200, 140, 13, "Bold", "#0D7A5F", "c", 1);
+      g.box(186, 142, 150, 32, WHITE, 8); g.text("Fake, easy", 261, 158, 140, 13, "Bold", "#C7303B", "c", 1); g.box(186, 184, 150, 32, WHITE, 8); g.text("Hmm. 50 to 50.", 261, 200, 140, 13, "Bold", "#0D7A5F", "c", 1);
       g.text("They train each other", 173, 258, 320, 15, "Bold", "#47248F", "c", 1); g.text("until the fakes can pass for real", 173, 281, 320, 13, "SemiBold", INK, "c", 1);
     },
     read: ["A forger paints fake money. A detective tries to spot it. Each time the forger is caught, he improves. Each time the detective is fooled, she looks closer. After a long contest the notes are nearly perfect.",

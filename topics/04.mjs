@@ -22,11 +22,13 @@ export default [
   { id: "aws-messaging", t: "SQS, SNS and friends", p: 69, idea: "A queue, a speaker, a sorter and a river.",
     lanes: [["SQS: one worker takes it", "blue", "queue"], ["SNS: tell everyone", "amber", "horn"], ["Kinesis: a steady river", "green", "wifi"]],
     draw: g => {
-      g.box(0, 0, 170, 148, "#D5E2FF", 14); g.box(176, 0, 170, 148, "#FFE5B0", 14); g.box(0, 154, 170, 150, "#E9DDFF", 14); g.box(176, 154, 170, 150, "#C4E8EF", 14);
-      g.text("SQS", 12, 18, 80, 17, "Bold", "#1F459E", "l", 1); [34, 62, 90].forEach(x => g.icon("letter", x - 4, 74, 26)); g.arrow(104, 74, 122, 74, "#1F459E", 3); g.icon("user", 142, 72, 34); g.text("A line. One worker takes each", 85, 124, 158, 13, "SemiBold", INK, "c", 2);
-      g.text("SNS", 188, 18, 80, 17, "Bold", "#7A4700", "l", 1); g.icon("horn", 210, 72, 44); [42, 74, 106].forEach((y, i) => { g.arrow(236, 70, 286, y, "#7A4700", 2.6); g.icon(["phone", "letter", "server"][i], 308, y, 26); }); g.text("Tell everyone at once", 261, 130, 160, 13, "SemiBold", INK, "c", 1);
-      g.text("EventBridge", 12, 172, 130, 17, "Bold", "#47248F", "l", 1); g.box(14, 206, 34, 34, "#8A5CF0", 8); g.text("?", 31, 222, 30, 17, "Bold", WHITE, "c", 1); [["paid", 200], ["new user", 226], ["error", 252]].forEach(([t, y]) => { g.arrow(50, 223, 84, y, "#47248F", 2.4); g.box(88, y - 11, 74, 22, WHITE, 8); g.text(t, 125, y, 70, 13, "SemiBold", INK, "c", 1); }); g.text("Sorts by rules", 85, 284, 158, 13, "SemiBold", INK, "c", 1);
-      g.text("Kinesis", 188, 172, 130, 17, "Bold", "#0B4F5E", "l", 1); [0, 1, 2].forEach(r => { const y = 200 + r * 22; g.box(184, y, 154, 16, "#3B9DB5", 8); for (let i = 0; i < 7; i++) g.dot(196 + i * 21 + r * 4, y + 8, 3.6, WHITE); }); g.text("A river you can replay", 261, 284, 162, 13, "SemiBold", INK, "c", 1);
+      g.box(0, 0, 346, 304, "#E5ECF3", 14); g.text("One post office, four desks", 173, 20, 320, 15, "Bold", "#2A5298", "c", 1);
+      g.text("SQS", 12, 48, 60, 15, "SemiBold", "#2A5298", "l", 1); g.text("one line, one worker", 12, 68, 150, 13, "Medium", INK, "l", 1); [30, 62, 94].forEach(x => g.icon("letter", x, 104, 28)); g.arrow(112, 104, 126, 104, "#2A5298", 3); g.icon("user", 148, 100, 38); g.box(8, 122, 160, 7, "#6B4526", 3);
+      g.text("SNS", 184, 48, 60, 15, "SemiBold", "#A83426", "l", 1); g.text("a call to everyone", 184, 68, 150, 13, "Medium", INK, "l", 1); g.icon("horn", 204, 102, 38); [[90, 84], [102, 102], [114, 120]].forEach(([a, b]) => g.line([[230, a], [246, b]], "#A83426", 3)); ["phone", "laptop", "server"].forEach((t, i) => g.icon(t, 264 + i * 31, 102, 26)); g.box(178, 122, 160, 7, "#6B4526", 3);
+      g.text("EventBridge", 12, 148, 120, 15, "SemiBold", "#5E4389", "l", 1); g.text("sorts by rules", 12, 168, 150, 13, "Medium", INK, "l", 1); [["paid", "#8CBF9F"], ["new", "#DCA23A"], ["error", "#E08E76"]].forEach(([t, c], i) => { g.box(10 + i * 53, 184, 49, 38, "#6B4526", 4); g.box(14 + i * 53, 188, 41, 24, c, 2); g.text(t, 34 + i * 53, 200, 42, 12, "Medium", INK, "c", 1); });
+      g.text("Kinesis", 184, 148, 120, 15, "SemiBold", "#256B56", "l", 1); g.text("a river you can replay", 184, 168, 154, 13, "Medium", INK, "l", 1);
+      g.box(190, 182, 148, 62, "#2A5298", 10); g.box(0, 236, 346, 68, "#2A5298", 14); g.box(0, 236, 346, 20, "#2A5298", 0); for (let i = 0; i < 18; i++) g.dot(i < 8 ? 206 + (i % 4) * 38 : 22 + (i - 8) * 34, i < 4 ? 196 : i < 8 ? 218 : 244 + (i % 2) * 8, 4, "#8FB3DC");
+      g.text("The river keeps each record for a day or more", 186, 278, 306, 13, "Medium", WHITE, "c", 1);
     },
     read: ["AWS has four services that all seem to pass messages around. They look alike on the price page and behave very differently. One picture for each clears it up.",
       "# SQS: the line at the counter", "Messages wait in a queue. A worker takes one, does the job and deletes it. If the worker dies, the message shows up again after a while and another one takes it.", "Use it when each job should be done once by somebody: resize this picture, send that invoice. If work comes faster than you can do it, the line gets longer but nothing is lost.",
@@ -57,11 +59,11 @@ export default [
     lanes: [["1.1: one after another", "pink", "snail"], ["2: many on one line", "amber", "split"], ["3: QUIC over UDP", "green", "rocket"]],
     draw: g => {
       g.box(0, 0, 346, 304, "#EFF3FA", 14);
-      const row = (y, year, name, tint, deep, what) => { g.box(0, y, 346, 96, tint, 14); g.text(name, 12, y + 18, 84, 17, "Bold", deep, "l", 1); g.text(year, 12, y + 40, 60, 13, "SemiBold", INK, "l", 1); g.text(what, 12, y + 72, 92, 13, "Medium", INK, "l", 2); };
+      const row = (y, year, name, tint, deep, what) => { g.box(0, y, 346, 96, tint, 14); g.text(name, 12, y + 18, 84, 17, "Bold", deep, "l", 1); g.text(what, 12, y + 56, 88, 13, "Medium", INK, "l", 2); };
       const belt = (x, y, w) => { g.box(x, y, w, 8, "#5A6478", 4); }; const item = (x, y, c, t) => { g.box(x, y, 26, 20, c, 4); g.text(t, x + 13, y + 10, 24, 12, "Bold", INK, "c", 1); };
-      row(0, "1997", "HTTP/1.1", "#FFDDE1", "#96253A", "wait for your turn"); belt(110, 60, 226); ["A", "B", "C"].forEach((t, i) => item(292 - i * 74, 38, ["#F6BE37", "#7FA3F2", "#8FD6A8"][i], t)); g.text("one belt, one thing at a time", 223, 82, 226, 13, "SemiBold", "#96253A", "c", 1);
-      row(104, "2015", "HTTP/2", "#FFE9C4", "#7A4700", "all mixed, 1 belt"); belt(110, 164, 226); ["A", "B", "C", "A", "B"].forEach((t, i) => item(302 - i * 46, 142, ["#F6BE37", "#7FA3F2", "#8FD6A8"][i % 3], t)); g.text("1 lost packet stops all of it", 223, 186, 226, 13, "SemiBold", "#7A4700", "c", 1);
-      row(208, "2022", "HTTP/3", "#D3F3E3", "#0B5743", "a belt for each"); [0, 1, 2].forEach(r => { belt(110, 230 + r * 22, 226); [0, 1, 2].forEach(i => g.box(284 - i * 66 - r * 12, 216 + r * 22, 18, 14, ["#F6BE37", "#7FA3F2", "#8FD6A8"][r], 3)); }); g.text("a loss slows only its own belt", 223, 292, 226, 13, "SemiBold", "#0B5743", "c", 1);
+      row(0, "", "HTTP/1.1", "#FFDDE1", "#96253A", "1997: one by one"); belt(110, 60, 226); ["A", "B", "C"].forEach((t, i) => item(292 - i * 74, 38, ["#F6BE37", "#7FA3F2", "#8FD6A8"][i], t)); g.text("one belt, one thing at a time", 223, 82, 226, 13, "SemiBold", "#96253A", "c", 1);
+      row(104, "", "HTTP/2", "#FFE9C4", "#7A4700", "2015: all mixed"); belt(110, 164, 226); ["A", "B", "C", "A", "B"].forEach((t, i) => item(302 - i * 46, 142, ["#F6BE37", "#7FA3F2", "#8FD6A8"][i % 3], t)); g.text("1 lost packet stops all of it", 223, 186, 226, 13, "SemiBold", "#7A4700", "c", 1);
+      row(208, "", "HTTP/3", "#D3F3E3", "#0B5743", "2022: a belt for each"); [0, 1, 2].forEach(r => { belt(110, 230 + r * 22, 226); [0, 1, 2].forEach(i => g.box(284 - i * 66 - r * 12, 216 + r * 22, 18, 14, ["#F6BE37", "#7FA3F2", "#8FD6A8"][r], 3)); }); g.text("a loss slows only its own belt", 223, 292, 226, 13, "SemiBold", "#0B5743", "c", 1);
     },
     read: ["A web page is made of many small files. The history of HTTP is the story of fetching them without standing in line.",
       "# HTTP/1: one at a time", "HTTP/1.0 opened a new connection for every file. HTTP/1.1 came a year later and kept the connection open. But answers still came one after another. If the first is slow, all others wait behind it. That is head-of-line blocking.", "Browsers worked around it by opening about six connections per site, and developers glued small files into big ones.",
@@ -77,9 +79,9 @@ export default [
       g.box(0, 0, 346, 304, "#DCEBFF", 14); g.text("A URL on an envelope", 173, 18, 320, 15, "Bold", "#1F459E", "c", 1);
       g.box(14, 38, 318, 168, "#FFF6E0", 8); g.line([[14, 40], [173, 92], [332, 40]], "#E6CF9A", 3); g.box(278, 50, 44, 50, WHITE, 2); g.frame(281, 53, 38, 44, "#C7303B", 1, 2, [4, 3]); g.icon("lock", 300, 75, 26);
       const seg = (t, x, y, w, c) => { g.box(x, y, w, 30, c, 6); g.text(t, x + w / 2, y + 15, w, 15, "Bold", INK, "c", 1); };
-      seg("https://", 26, 108, 74, "#BFD3FF"); seg("shop.com", 104, 108, 92, "#B9E6CC"); seg(":443", 200, 108, 50, "#E0D0FF");
-      seg("/shoes/red", 26, 150, 96, "#FFD58A"); seg("?size=42", 126, 150, 88, "#FFBFC7"); seg("#reviews", 218, 150, 90, "#BFEAF0");
-      [["how", "#5B8DF6"], ["which house", "#12806B"], ["which door", "#8A5CF0"], ["which shelf", "#C98A1B"], ["what exactly", "#D9475A"], ["which spot", "#2B91A5"]].forEach(([t, c], i) => { const x = 22 + (i % 3) * 108, y = 230 + Math.floor(i / 3) * 34; g.dot(x, y, 7, c); g.text(t, x + 13, y, 90, 13, "SemiBold", INK, "l", 1); });
+      seg("https://", 26, 108, 74, "#8FB3DC"); seg("shop.com", 104, 108, 92, "#8CBF9F"); seg(":443", 200, 108, 50, "#B7A8D6");
+      seg("/shoes/red", 26, 150, 96, "#DCA23A"); seg("?size=42", 126, 150, 88, "#E08E76"); seg("#reviews", 218, 150, 90, "#CFDCE9");
+      [["how", "#8FB3DC"], ["which house", "#8CBF9F"], ["which door", "#B7A8D6"], ["which shelf", "#DCA23A"], ["what exactly", "#E08E76"], ["which spot", "#CFDCE9"]].forEach(([t, c], i) => { const x = 22 + (i % 3) * 108, y = 230 + Math.floor(i / 3) * 34; g.dot(x, y, 7, c); g.text(t, x + 13, y, 90, 13, "SemiBold", INK, "l", 1); });
     },
     read: ["You see dozens of these each day and rarely read one properly. A URL is an address with six parts. Take this one: https://shop.com:443/shoes/red?size=42#reviews",
       "# How: the scheme", "https says how to travel: web, encrypted. Others are http, ftp and mailto.",
