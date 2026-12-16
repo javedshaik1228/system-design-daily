@@ -36,7 +36,7 @@ Keep the order of the old entries. The widget counts the days from blog 1, so ne
 
 The code runs only inside the Claude app. It is not an Android Studio project.
 
-## The blogs: 38 so far
+## The blogs: 56 so far
 
 The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
 
@@ -80,3 +80,21 @@ The topics and page numbers come from the PDF "Big Archive System Design 2025" b
 | 36 | 12 algorithms for designs | 59 |
 | 37 | Inside Kubernetes | 61 |
 | 38 | PostgreSQL from the inside | 63 |
+| 39 | 12 tips for API security | 65 |
+| 40 | SQS, SNS and friends | 69 |
+| 41 | 5 ways to a faster API | 71 |
+| 42 | HTTP/1, HTTP/2, HTTP/3 | 79 |
+| 43 | The parts of a URL | 81 |
+| 44 | Design a photo app | 89 |
+| 45 | 8 tips for a fast website | 91 |
+| 46 | How single sign-on works | 93 |
+| 47 | Java's virtual threads | 95 |
+| 48 | Memcached or Redis? | 97 |
+| 49 | How Amazon S3 works | 106 |
+| 50 | The 4 places in Git | 110 |
+| 51 | What version numbers mean | 128 |
+| 52 | How a transformer reads | 130 |
+| 53 | Counting at Netflix scale | 114 |
+| 54 | 5 pillars of API design | 168 |
+| 55 | The memory pyramid | 170 |
+| 56 | 4 ways to scale Kubernetes | 172 |
