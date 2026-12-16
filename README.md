@@ -1,0 +1,82 @@
+# System Design Daily
+
+An Android Home Screen widget for the Claude app. It shows one system design blog a day as a drawing, with a "Next blog" button. Tap the drawing for a long read or an interview view.
+
+The widget loads the blogs from the `cards` folder of this repo and keeps the next few on the phone. A blog that is added here shows up in the widget by itself, with no new version of the widget.
+
+## Folders
+
+| Path | What it holds |
+| --- | --- |
+| `topics` | The source of the newer blogs: text and drawing side by side |
+| `widgets/1`, `widgets/2` | The source of the first 20 blogs, which are also 2 offline widgets |
+| `cards` | Built. `index.json` is the list, then one file per blog. The widget reads these |
+| `online` | The widget that loads the blogs |
+| `engine` | Drawing helpers, colors, icons and layouts |
+| `dist` | Built. `online` is the widget with all blogs, `1` and `2` are the offline ones |
+| `drawings` | Pictures of the first 20 cards |
+
+## Build
+
+Needs Node 18 or later, and no packages.
+
+```
+node build-online.mjs   # test all blogs, then write cards and dist/online
+node build.mjs          # write the 2 offline widgets
+node readme.mjs         # write this file
+```
+
+## Add a blog
+
+1. Add an entry to a file in `topics`. The comment at the top of `topics/01.mjs` explains each field.
+2. Run `node build-online.mjs`. It stops if a text doesn't fit the drawing, an icon is missing or a blog is too short.
+3. Commit and push, with the `cards` folder.
+
+Keep the order of the old entries. The widget counts the days from blog 1, so new blogs belong at the end.
+
+The code runs only inside the Claude app. It is not an Android Studio project.
+
+## The blogs: 38 so far
+
+The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
+
+| No. | Blog | PDF page |
+| --- | --- | --- |
+| 1 | How caches go wrong | 246 |
+| 2 | How HTTPS works | 256 |
+| 3 | What is RAG? | 102 |
+| 4 | How a database index works | 226 |
+| 5 | How Kafka works | 310 |
+| 6 | What an API gateway does | 10 |
+| 7 | What is MCP? | 87 |
+| 8 | JWT in three parts | 51 |
+| 9 | Balancer, gateway or proxy? | 312 |
+| 10 | A crash course on scaling | 22 |
+| 11 | 8 network protocols | 439 |
+| 12 | How an LLM picks words | 266 |
+| 13 | The 4 SQL joins | 151 |
+| 14 | How DNS finds a site | 423 |
+| 15 | Hub, switch and router | 435 |
+| 16 | VMs or containers? | 112 |
+| 17 | How two-factor login works | 104 |
+| 18 | Latency or throughput? | 358 |
+| 19 | The CI/CD pipeline | 290 |
+| 20 | Process or thread? | 355 |
+| 21 | 9 algorithms all around you | 8 |
+| 22 | How gRPC works | 12 |
+| 23 | Docker or Kubernetes? | 14 |
+| 24 | You type a URL. Then what? | 18 |
+| 25 | Servers built from a file | 20 |
+| 26 | The open source AI stack | 24 |
+| 27 | 6 ways to stay logged in | 36 |
+| 28 | A repo with 200,000 files | 28 |
+| 29 | 10 parts of a web app | 34 |
+| 30 | DeepSeek R1 on one page | 38 |
+| 31 | What is an AI agent? | 42 |
+| 32 | Git or GitHub? | 44 |
+| 33 | 5 cures for a slow database | 46 |
+| 34 | Port numbers to know | 48 |
+| 35 | A GAN is a forger and a cop | 50 |
+| 36 | 12 algorithms for designs | 59 |
+| 37 | Inside Kubernetes | 61 |
+| 38 | PostgreSQL from the inside | 63 |

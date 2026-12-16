@@ -1,0 +1,33 @@
+{
+ "harness": "2.0",
+ "platform": "android",
+ "name": "System Design Daily",
+ "prompt": "build me a large size widget that makes short daily blogs with an on demand \"next blog\" so i can read the stuff from my notes easily. Change: okay i dont like that content. use this system design content. what draws me towards this content is the illustrations. so each widget card should have the illustration and then when i click on it, it should show the full blog. ask me questions if its not clear Change: use the content only from pdf. keep everything local. more icons, see what works with bytebytego illustrations. Balanced, 5 to 7 icons. Always light. On tap a longer read and interview style. Topics: system design core, APIs and security, databases, AI systems. Change: all the illustrations you generated are like flowcharts. but bytebytego is not like that. they dont follow any specific style of illustration. Change: i want all the blogs, not just the starter 10. One widget, public repo.",
+ "look": {
+  "level": 3,
+  "style": "A picture of its own kind",
+  "manner": true,
+  "idea": "Today's topic as a picture of its own kind",
+  "hero": "The drawing, another kind for each topic: comic, scene, tree, tapes, before and after, anatomy, posters, stairs",
+  "archetype": "picture",
+  "palette": "always light, as asked: the same warm white ground in dark mode, a pale field of another color for each drawing, strong blue button",
+  "type": "default, title Bold"
+ },
+ "hosts": [
+  "raw.githubusercontent.com"
+ ],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "daily",
+   "every": 1440
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 360
+  }
+ ]
+}
