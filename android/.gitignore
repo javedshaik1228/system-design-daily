@@ -1,0 +1,6 @@
+build/
+assets/blogs.json
+assets/icons.json
+*.jks
+*.apk
+*.idsig
