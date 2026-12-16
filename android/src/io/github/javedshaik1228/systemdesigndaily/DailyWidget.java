@@ -9,6 +9,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.graphics.Point;
+import android.os.Build;
+import android.util.SizeF;
+import android.view.WindowManager;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -117,6 +124,23 @@ public class DailyWidget extends AppWidgetProvider {
             Blogs.prefs(context).edit().putInt("turn" + id, turn).apply();
         }
         try {
+            @SuppressWarnings("unchecked")
+            List<SizeF> sizes = (List<SizeF>) (List<?>) o.getParcelableArrayList("appWidgetSizes"); // from Android 12 on
+            int n = sizes == null ? 0 : sizes.size();
+            Point screen = new Point();
+            context.getSystemService(WindowManager.class).getDefaultDisplay().getRealSize(screen);
+            // All pictures of a widget together may hold 1.5 screens. This stays well below.
+            Painter.Sheet.most = Math.min(1300000f, 1.1f * screen.x * screen.y / Math.max(2, n));
+            if (Build.VERSION.SDK_INT >= 31 && n > 0) {
+                Map<SizeF, RemoteViews> all = new HashMap<>();
+                for (SizeF size : sizes) if (all.size() < 16 && !all.containsKey(size)) all.put(size, views(context, id, place, size.getWidth(), size.getHeight()));
+                try {
+                    manager.updateAppWidget(id, RemoteViews.class.getConstructor(Map.class).newInstance(all));
+                    return;
+                } catch (ReflectiveOperationException e) {
+                    Log.w("DailyWidget", "one size only", e);
+                }
+            }
             // Upright, a cell is as narrow and as high as it gets. On its side it is the other way round.
             RemoteViews upright = views(context, id, place, minW, maxH), views = upright;
             if (maxW > 0 && minH > 0 && (maxW != minW || minH != maxH)) views = new RemoteViews(views(context, id, place, maxW, minH), upright);
@@ -140,17 +164,17 @@ public class DailyWidget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(context.getPackageName(), wide ? R.layout.widget_wide : R.layout.widget);
 
         if (wide) {
-            float half = low ? 96 : Math.min(230, (room - 12) / 2), left = room - half - 12;
+            float half = low ? 44 : Math.min(230, (room - 12) / 2), left = room - half - 12;
             int lines = low ? 1 : h < 190 ? 2 : 3;
-            v.setImageViewBitmap(R.id.title, painter.title(title, h < 170 ? 0 : card.optInt("p"), left, lines, new float[] {22, 20, 17, 15, 13, 11}, fs, density));
-            v.setImageViewBitmap(R.id.picture, low ? painter.icons(lanes, half, 40, density) : painter.rows(lanes, half, inner, fs, density));
+            v.setImageViewBitmap(R.id.title, painter.title(title, h < 170 ? 0 : card.optInt("p"), left, lines, new float[] {22, 20, 17, 15, 13, 11}, low ? 1 : fs, density));
+            v.setImageViewBitmap(R.id.picture, low ? painter.icons(lanes, half, 44, density) : painter.rows(lanes, half, inner, fs, density));
             v.setViewVisibility(R.id.back, View.VISIBLE);
-            label(v, painter, left >= 150 * fs ? "Next blog" : "Next", fs, density);
+            label(v, painter, left >= 165 * fs ? "Next blog" : "Next", fs, density);
         } else {
             int page = small && h < 190 ? 0 : card.optInt("p");
             Bitmap head = painter.title(title, page, room, small || w < 250 ? 2 : h >= 375 ? 1 : 2, small || w < 250 ? new float[] {20, 17, 15, 13, 11} : new float[] {22, 20, 17, 15}, fs, density);
             float area = inner - 48 - 8 - head.getHeight() * 160f / head.getDensity();
-            boolean full = room >= 300 && area >= 220;
+            boolean full = room >= 250 && area >= 200;
             v.setImageViewBitmap(R.id.title, head);
             v.setViewVisibility(R.id.picture, area >= 24 ? View.VISIBLE : View.INVISIBLE);
             if (area >= 24) v.setImageViewBitmap(R.id.picture, full ? painter.picture(card.optJSONArray("draw"), room, area, fs, density) : small ? painter.icons(lanes, room, area, density) : painter.rows(lanes, room, area, fs, density));

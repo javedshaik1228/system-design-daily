@@ -82,8 +82,8 @@ final class Painter {
 
     /** Draws one illustration into w x h. Steps that this version doesn't know are skipped. */
     void stage(Canvas c, float w, float h, float fontScale, JSONArray steps) {
-        // On a wide screen the whole picture grows, its words too.
-        float grow = Math.max(1, Math.min(w / FIELD_W, h / FIELD_H));
+        // On a wide screen the whole picture grows, its words too. In a narrow cell it shrinks.
+        float fit = Math.min(w / FIELD_W, h / FIELD_H), grow = w < FIELD_W ? w / FIELD_W : Math.max(1, fit);
         c.save();
         c.scale(grow, grow);
         w /= grow;
@@ -297,11 +297,12 @@ final class Painter {
 
     /** A bitmap of w x h dp, and the canvas for it in dp. Large ones get fewer pixels, since a widget has a limit. */
     static final class Sheet {
+        static volatile float most = 1300000f; // pixels
         final Bitmap bitmap;
         final Canvas canvas;
 
         Sheet(float w, float h, float density) {
-            float most = 1300000f, k = Math.min(density, (float) Math.sqrt(most / Math.max(1, w * h)));
+            float k = Math.min(density, (float) Math.sqrt(most / Math.max(1, w * h)));
             bitmap = Bitmap.createBitmap(Math.max(1, (int) Math.ceil(w * k)), Math.max(1, (int) Math.ceil(h * k)), Bitmap.Config.ARGB_8888);
             bitmap.setDensity(Math.round(k * 160));
             canvas = new Canvas(bitmap);
@@ -380,7 +381,7 @@ final class Painter {
     Bitmap icons(JSONArray lanes, float w, float h, float density) {
         float size = Math.min(52, h);
         int n = Math.max(1, Math.min(lanes.length(), (int) ((w + 12) / (size + 12))));
-        Sheet sheet = new Sheet(n * (size + 12) - 12, size, density);
+        Sheet sheet = new Sheet(w, h, density);
         for (int i = 0; i < n; i++) icon(sheet.canvas, lanes.optJSONArray(i).optString(2), i * (size + 12), 0, size);
         return sheet.bitmap;
     }

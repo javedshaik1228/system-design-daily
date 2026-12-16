@@ -18,19 +18,13 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -41,8 +35,10 @@ public class MainActivity extends Activity {
     private Painter painter;
     private FrameLayout root;
     private View home, reader;
-    private ListView listView;
-    private Rows rows;
+    private ScrollView homeScroll;
+    private LinearLayout rowsBox;
+    private EditText search;
+    private Blogs shown;
     private DrawingView todayDrawing;
     private TextView todayTitle, todayIdea, addWidget, none, status;
     private String open; // the id of the blog that is being read
@@ -161,14 +157,10 @@ public class MainActivity extends Activity {
     // THE HOME PAGE
 
     private View home() {
-        listView = new ListView(this);
-        listView.setDivider(null);
-        listView.setSelector(android.R.color.transparent);
-        listView.setClipToPadding(false);
-        listView.setPadding(side(), 0, side(), dp(24));
-        listView.setScrollBarStyle(View.SCROLLBARS_OUTSIDE_OVERLAY);
-
+        homeScroll = new ScrollView(this);
         LinearLayout head = column();
+        head.setPadding(side(), 0, side(), dp(24));
+        head.setFocusableInTouchMode(true); // takes the first focus, so the keyboard stays away until the search is tapped
         TextView name = text(getString(R.string.app), 30, Painter.INK, painter.semibold);
         heading(name);
         head.addView(name, at(MATCH, WRAP, dp(24)));
@@ -204,21 +196,21 @@ public class MainActivity extends Activity {
         TextView all = text("All blogs", 20, Painter.INK, painter.semibold);
         heading(all);
         head.addView(all, at(MATCH, WRAP, dp(28)));
-        EditText find = new EditText(this);
-        find.setTypeface(painter.regular);
-        find.setTextSize(16);
-        find.setTextColor(Painter.INK);
-        find.setHint("Search");
-        find.setHintTextColor(0xFF5A5A5F);
-        find.setSingleLine(true);
-        find.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        find.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-        find.setBackgroundResource(R.drawable.track);
-        find.setMinHeight(dp(48));
-        find.setPadding(dp(12), 0, dp(12), 0);
-        find.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.search, 0, 0, 0);
-        find.setCompoundDrawablePadding(dp(8));
-        find.addTextChangedListener(new TextWatcher() {
+        search = new EditText(this);
+        search.setTypeface(painter.regular);
+        search.setTextSize(16);
+        search.setTextColor(Painter.INK);
+        search.setHint("Search");
+        search.setHintTextColor(0xFF5A5A5F);
+        search.setSingleLine(true);
+        search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        search.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        search.setBackgroundResource(R.drawable.track);
+        search.setMinHeight(dp(48));
+        search.setPadding(dp(12), 0, dp(12), 0);
+        search.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.search, 0, 0, 0);
+        search.setCompoundDrawablePadding(dp(8));
+        search.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
 
@@ -227,21 +219,17 @@ public class MainActivity extends Activity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                rows.find(s.toString());
+                find(s.toString());
+                homeScroll.smoothScrollTo(0, search.getTop() - dp(12)); // room for what is found
             }
         });
-        head.addView(find, at(MATCH, WRAP, dp(12)));
+        head.addView(search, at(MATCH, WRAP, dp(12)));
         none = text("", 15, Painter.SOFT, painter.regular);
         none.setVisibility(View.GONE);
         head.addView(none, at(MATCH, WRAP, dp(16)));
-        head.addView(new View(this), at(MATCH, dp(8), 0));
-        // With focus on this part the keyboard stays away until the search is tapped.
-        head.setFocusableInTouchMode(true);
-        head.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
-        listView.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
-        listView.addHeaderView(head, null, false);
+        rowsBox = column();
+        head.addView(rowsBox, at(MATCH, WRAP, dp(8)));
 
-        LinearLayout foot = column();
         TextView check = button("Check for new blogs", false);
         check.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -249,36 +237,16 @@ public class MainActivity extends Activity {
                 sync(true);
             }
         });
-        foot.addView(check, at(MATCH, WRAP, dp(16)));
+        head.addView(check, at(MATCH, WRAP, dp(16)));
         status = text("", 14, Painter.SOFT, painter.regular);
         status.setGravity(Gravity.CENTER);
         status.setVisibility(View.GONE);
-        foot.addView(status, at(MATCH, WRAP, dp(12)));
+        head.addView(status, at(MATCH, WRAP, dp(12)));
         TextView about = text("Topics from ByteByteGo's Big Archive: System Design 2025. The texts and drawings were made for this app, which isn't affiliated with ByteByteGo.", 13, Painter.SOFT, painter.regular);
         about.setLineSpacing(0, 1.2f);
-        foot.addView(about, at(MATCH, WRAP, dp(16)));
-        listView.addFooterView(foot, null, false);
-
-        rows = new Rows();
-        listView.setAdapter(rows);
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View v, int position, long id) {
-                if (id < 0) return;
-                interview = false;
-                read(Blogs.get(MainActivity.this).list.get((int) id).id);
-            }
-        });
-        listView.setOnScrollListener(new AbsListView.OnScrollListener() {
-            @Override
-            public void onScrollStateChanged(AbsListView view, int state) {
-                if (state == SCROLL_STATE_TOUCH_SCROLL) hideKeyboard();
-            }
-
-            @Override
-            public void onScroll(AbsListView view, int first, int count, int all) {}
-        });
-        return listView;
+        head.addView(about, at(MATCH, WRAP, dp(16)));
+        homeScroll.addView(head);
+        return homeScroll;
     }
 
     private void hideKeyboard() {
@@ -295,7 +263,8 @@ public class MainActivity extends Activity {
         todayIdea.setText(card.optString("idea"));
         todayDrawing.show(card);
         addWidget.setVisibility(DailyWidget.ids(this).length == 0 ? View.VISIBLE : View.GONE);
-        rows.find(rows.asked);
+        fillRows();
+        find(search.getText().toString());
     }
 
     /** Asks the launcher to place the widget. These calls came with Android 8. */
@@ -343,66 +312,56 @@ public class MainActivity extends Activity {
         status.announceForAccessibility(words);
     }
 
-    private final class Rows extends BaseAdapter {
-        String asked = "";
-        private final List<Integer> found = new ArrayList<>();
-
-        void find(String words) {
-            asked = words;
-            found.clear();
-            String q = words.trim().toLowerCase(Locale.ROOT);
-            Blogs blogs = Blogs.get(MainActivity.this);
-            for (int i = 0; i < blogs.list.size(); i++) if (q.isEmpty() || matches(blogs.card(i), q)) found.add(i);
-            none.setText("No blog matches “" + words.trim() + "”.");
-            none.setVisibility(found.isEmpty() ? View.VISIBLE : View.GONE);
-            notifyDataSetChanged();
+    /** One row for each blog. They are made once for each version of the list. */
+    private void fillRows() {
+        Blogs blogs = Blogs.get(this);
+        if (blogs == shown) return;
+        shown = blogs;
+        rowsBox.removeAllViews();
+        for (int i = 0; i < blogs.list.size(); i++) {
+            final String id = blogs.list.get(i).id;
+            JSONObject card = blogs.card(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(64));
+            row.setPadding(0, dp(8), 0, dp(8));
+            DrawingView icon = new DrawingView(this);
+            icon.show(card.optJSONArray("lanes").optJSONArray(0).optString(2));
+            row.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+            LinearLayout words = column();
+            words.addView(text(card.optString("t"), 16, Painter.INK, painter.medium));
+            words.addView(text(card.optString("idea"), 14, Painter.SOFT, painter.regular));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1);
+            p.setMarginStart(dp(16));
+            row.addView(words, p);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    interview = false;
+                    read(id);
+                }
+            });
+            rowsBox.addView(row, MATCH, WRAP);
         }
+    }
 
-        private boolean matches(JSONObject c, String q) {
-            if ((c.optString("t") + " " + c.optString("idea")).toLowerCase(Locale.ROOT).contains(q)) return true;
-            JSONArray lanes = c.optJSONArray("lanes");
-            for (int i = 0; i < lanes.length(); i++) if (lanes.optJSONArray(i).optString(0).toLowerCase(Locale.ROOT).contains(q)) return true;
-            return false;
+    private void find(String words) {
+        String q = words.trim().toLowerCase(Locale.ROOT);
+        boolean any = false;
+        for (int i = 0; i < rowsBox.getChildCount(); i++) {
+            boolean on = q.isEmpty() || matches(shown.card(i), q);
+            rowsBox.getChildAt(i).setVisibility(on ? View.VISIBLE : View.GONE);
+            any |= on;
         }
+        none.setText("No blog matches “" + words.trim() + "”.");
+        none.setVisibility(any ? View.GONE : View.VISIBLE);
+    }
 
-        @Override
-        public int getCount() {
-            return found.size();
-        }
-
-        @Override
-        public Object getItem(int i) {
-            return found.get(i);
-        }
-
-        @Override
-        public long getItemId(int i) {
-            return found.get(i);
-        }
-
-        @Override
-        public View getView(int i, View old, ViewGroup parent) {
-            LinearLayout row = (LinearLayout) old;
-            if (row == null) {
-                row = new LinearLayout(MainActivity.this);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(dp(64));
-                row.setPadding(0, dp(8), 0, dp(8));
-                row.addView(new DrawingView(MainActivity.this), new LinearLayout.LayoutParams(dp(36), dp(36)));
-                LinearLayout words = column();
-                words.addView(text("", 16, Painter.INK, painter.medium));
-                words.addView(text("", 14, Painter.SOFT, painter.regular));
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, WRAP, 1);
-                p.setMarginStart(dp(16));
-                row.addView(words, p);
-            }
-            JSONObject card = Blogs.get(MainActivity.this).card(found.get(i));
-            ((DrawingView) row.getChildAt(0)).show(card.optJSONArray("lanes").optJSONArray(0).optString(2));
-            LinearLayout words = (LinearLayout) row.getChildAt(1);
-            ((TextView) words.getChildAt(0)).setText(card.optString("t"));
-            ((TextView) words.getChildAt(1)).setText(card.optString("idea"));
-            return row;
-        }
+    private static boolean matches(JSONObject c, String q) {
+        if ((c.optString("t") + " " + c.optString("idea")).toLowerCase(Locale.ROOT).contains(q)) return true;
+        JSONArray lanes = c.optJSONArray("lanes");
+        for (int i = 0; i < lanes.length(); i++) if (lanes.optJSONArray(i).optString(0).toLowerCase(Locale.ROOT).contains(q)) return true;
+        return false;
     }
 
     // THE READING PAGE
