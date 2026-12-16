@@ -1,0 +1,15 @@
+name: Release
+# The signed APK is put on the branch release-apk, with notes.md. This makes a release of it.
+on:
+  push:
+    branches: [release-apk]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$(cat version.txt)" *.apk --target main --title "System Design Daily $(cat version.txt)" --notes-file notes.md
