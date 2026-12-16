@@ -491,9 +491,10 @@ public class MainActivity extends Activity {
             } else {
                 StringBuilder all = new StringBuilder();
                 for (int k = 0; k < sentences.length(); k++) all.append(k == 0 ? "" : " ").append(sentences.optString(k));
-                t = text(all.toString(), 16.5f, Painter.TEXT, painter.regular);
+                boolean strong = interview && (all.indexOf("Q: ") == 0 || all.indexOf("Say this") == 0);
+                t = text(all.toString(), 16.5f, strong ? Painter.INK : Painter.TEXT, strong ? painter.semibold : painter.regular);
                 t.setLineSpacing(0, 1.25f);
-                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : dp(14)));
+                into.addView(t, at(MATCH, WRAP, i == 0 ? 0 : strong ? dp(24) : dp(interview ? 6 : 14)));
             }
             t.setTextIsSelectable(true);
         }
