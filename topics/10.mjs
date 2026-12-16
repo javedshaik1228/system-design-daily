@@ -21,7 +21,7 @@ export default [
       g.l("if (isExpired(session)) {", 26, 176, 230, "blue", 15); g.l("  logOut(user)", 34, 202, 160, "green", 15); g.l("}", 26, 226, 30, "blue", 15); g.icon("sprout", 300, 202, 46);
       g.foot("Nobody needs a comment for the second one", "blue"); },
     read: ["Code is written once and read many times, often by you, half a year later, tired. These nine habits are kindness to that person.",
-      "# Names", "Say what a thing is for: daysUntilExpiry, not d. Yes-or-no values should read like a statement: isPaid, hasAccess. And give bare numbers a name. 86400 is a riddle, DAY_SECONDS is an answer.",
+      "# Names", "Say what a thing is for: daysLeft, not d. Yes-or-no values should read like a statement: isPaid, hasAccess. And give bare numbers a name. 86400 is a riddle, DAY_SECONDS is an answer.",
       "# Functions", "One function, one job. If you need the word \"and\" to describe it, split it. Keep arguments few. Three is plenty, and a lone true at the end tells the reader nothing. Group things that belong together into one object.",
       "# Flow", "Deep nesting is hard to hold in your head. Handle the odd cases first and leave early. What remains is the main path, flat and easy to follow.",
       "# Don't repeat yourself, with care", "Two copies of a rule mean that one day one of them is wrong. But don't join things that only look alike. Two pieces of code that change for different reasons should stay apart. A wrong shared function is worse than a little repetition.",

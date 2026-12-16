@@ -5,8 +5,9 @@ const widthOf = (text, size) => [...text].reduce((w, c) => w + (GLYPHS[c]?.[0] ?
 const wrap = (text, size, room) => { const out = []; let line = ""; for (const w of text.split(" ")) { const more = line ? line + " " + w : w; if (line && widthOf(more, size) > room) { out.push(line); line = w; } else line = more; } return [...out, line]; };
 // Draws 1 line. y is the base line. A path takes 200 steps at most, so a long line has several.
 const set = (d, text, x, y, size, color) => {
-  const k = size / 400, put = path => path && d.drawPath({ path: Path(path), color }); let path = "", n = 0;
-  for (const c of text) { const steps = cut(c); if (n + steps.length > 190) { put(path); path = ""; n = 0; } for (const [op, a] of steps) path += op + a.map((v, i) => Math.round((v * k + (i % 2 ? y : x)) * 10) / 10).join(" "); n += steps.length; x += (GLYPHS[c]?.[0] ?? 240) * k; }
+  const k = size / 40, put = path => path && d.scale(0.1, 0.1, Offset(0, 0), () => d.drawPath({ path: Path(path), color })); // in tenths, to keep the paths short
+  x *= 10; y *= 10; let path = "", n = 0;
+  for (const c of text) { const steps = cut(c); if (n + steps.length > 190) { put(path); path = ""; n = 0; } for (const [op, a] of steps) path += op + a.map((v, i) => Math.round(v * k + (i % 2 ? y : x))).join(" "); n += steps.length; x += (GLYPHS[c]?.[0] ?? 240) * k; }
   put(path);
 };
 const leadOf = size => Math.round(size * (size > 16 ? 1.22 : 1.34) * FS);

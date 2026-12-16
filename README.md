@@ -36,7 +36,7 @@ Keep the order of the old entries. The widget counts the days from blog 1, so ne
 
 The code runs only inside the Claude app. It is not an Android Studio project.
 
-## The blogs: 78 so far
+## The blogs: 115 so far
 
 The topics and page numbers come from the PDF "Big Archive System Design 2025" by ByteByteGo. The wording and the drawings are new, not copied from it. Some gaps are filled from general knowledge, and a few slips in the PDF are corrected. The PDF is not in this repo.
 
@@ -120,3 +120,40 @@ The topics and page numbers come from the PDF "Big Archive System Design 2025" b
 | 76 | A map of system design | 162 |
 | 77 | 6 kinds of servers | 180 |
 | 78 | AI, ML, deep or generative? | 200 |
+| 79 | What a SQL query goes through | 202 |
+| 80 | RAG or agentic RAG? | 208 |
+| 81 | 20 words about AI agents | 204 |
+| 82 | Token or API key? | 236 |
+| 83 | 5 structures behind fast SQL | 240 |
+| 84 | MCP and A2A, side by side | 244 |
+| 85 | 8 goals beyond features | 248 |
+| 86 | 16 patterns for coding tests | 250 |
+| 87 | HTTP status codes | 262 |
+| 88 | Clean architecture | 264 |
+| 89 | How Docker works | 265 |
+| 90 | The words of domain design | 272 |
+| 91 | Which agent framework? | 274 |
+| 92 | Inside an open GPT model | 276 |
+| 93 | JWT or PASETO? | 282 |
+| 94 | Reading a cron line | 284 |
+| 95 | An agent isn't an MCP server | 286 |
+| 96 | The life of a pod | 288 |
+| 97 | SemVer or CalVer? | 293 |
+| 98 | The testing pyramid | 294 |
+| 99 | 9 good Docker habits | 295 |
+| 100 | n8n or LangGraph? | 299 |
+| 101 | Where do we cache data? | 301 |
+| 102 | Python or Java? | 303 |
+| 103 | How Java runs your code | 314 |
+| 104 | How Gitflow works | 316 |
+| 105 | How Redis keeps your data | 318 |
+| 106 | Who may open which door? | 324 |
+| 107 | Fine-tune, LoRA or RAG? | 326 |
+| 108 | git reset, three strengths | 328 |
+| 109 | TCP or UDP? | 334 |
+| 110 | 5 kinds of AI agents | 343 |
+| 111 | SQL injection | 341 |
+| 112 | Cross-site scripting | 347 |
+| 113 | Batch or stream? | 351 |
+| 114 | The modular monolith | 353 |
+| 115 | How to debug a slow API | 362 |

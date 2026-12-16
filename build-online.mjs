@@ -41,7 +41,7 @@ const record = draw => {
   g.paper = name => g.box(0, 0, 346, 304, name, 14);
   g.floor = (y, color) => { g.box(0, y, 346, 304 - y, color, 14); g.box(0, y, 346, 20, color, 0); };
   g.t = (text, x, y, w, color = "ink", size = 13, align = "c") => g.text(text, x, y, w, size, "Medium", color, align, linesOf(text, size, w));
-  g.l = (text, x, y, w, color, size) => g.t(text, x, y, w, color, size, "l");
+  g.l = (text, x, y, w, color, size = 13) => { const bare = text.trimStart(), shift = (text.length - bare.length) * size * 0.5; g.t(bare, x + shift, y, w - shift, color, size, "l"); };
   g.head = (text, color = "ink") => g.text(text, 173, 20, 330, 15, "Bold", color, "c", 1);
   g.foot = (text, color = "ink") => g.text(text, 173, 287, 334, 13, "Medium", color, "c", 1);
   g.tag = (text, x, y, w, h, color, ink = "ink", size = 13, r = 8) => { g.box(x, y, w, h, color, r); g.t(text, x + w / 2, y + h / 2, w - 4, ink, size); };
@@ -54,6 +54,33 @@ const record = draw => {
 const sentences = list => list.map(x => x.startsWith("# ") ? x.slice(2) : x.split(/(?<=[.?!:]["']?) (?=["'A-Z0-9])/));
 const iconText = read("engine/top.js") + read("engine/extra-icons.js").replace("  sign:", "  signpost:") + read("online/icons.js");
 const icons = new Set([...iconText.matchAll(/^  (\w+): d =>/gm)].map(m => m[1]).concat("house2", "house3")), faults = [], hints = [], seen = new Set(), titles = new Set();
+// Finds words that lie on each other, on an icon, on a line, or half on the edge of a shape.
+const wrapped = (text, size, width) => { const out = []; let line = ""; for (const w of text.split(" ")) { const more = line ? line + " " + w : w; if (line && widthOf(more, size) > width) { out.push(line); line = w; } else line = more; } return [...out, line]; };
+const overlaps = steps => {
+  const out = [], rects = steps.map(([name, ...a], i) => {
+    if (name === "text") { const [t, x, y, w, size = 13, , , align = "c"] = a, lines = wrapped(t, size, w), wide = Math.max(...lines.map(l => widthOf(l, size))), high = (lines.length - 1) * size * 1.28 + size * 0.8; return { i, t, l: align === "l" ? x : x - wide / 2, r: align === "l" ? x + wide : x + wide / 2, top: y - high / 2, bottom: y + high / 2 }; }
+    return null;
+  }).filter(Boolean);
+  const hit = (a, b, gap = 0) => a.l < b.r - gap && b.l < a.r - gap && a.top < b.bottom - gap && b.top < a.bottom - gap, within = (a, b, gap = 1.5) => a.l >= b.l - gap && a.r <= b.r + gap && a.top >= b.top - gap && a.bottom <= b.bottom + gap;
+  const crosses = ([x1, y1], [x2, y2], q) => { for (let k = 0; k <= 40; k++) { const x = x1 + (x2 - x1) * k / 40, y = y1 + (y2 - y1) * k / 40; if (x > q.l + 1 && x < q.r - 1 && y > q.top + 1 && y < q.bottom - 1) return true; } return false; };
+  rects.forEach((q, n) => {
+    if (q.l < 2 || q.r > 344 || q.top < 0 || q.bottom > 304) out.push(`"${q.t}" leaves the field`);
+    rects.slice(n + 1).forEach(o => { if (hit(q, o, -2)) out.push(`"${q.t}" lies on "${o.t}"`); });
+    const shape = ([name, ...a]) => name === "box" ? { l: a[0], top: a[1], r: a[0] + a[2], bottom: a[1] + a[3] } : name === "dot" ? { l: a[0] - a[2], r: a[0] + a[2], top: a[1] - a[2], bottom: a[1] + a[2] } : name === "shape" ? { l: Math.min(...a[0].map(p => p[0])), r: Math.max(...a[0].map(p => p[0])), top: Math.min(...a[0].map(p => p[1])), bottom: Math.max(...a[0].map(p => p[1])) } : null;
+    const last = steps.reduce((k, s, i) => { const z = shape(s); return z && s[0] !== "shape" && within(q, z) ? i : k; }, -1);
+    steps.forEach((s, i) => {
+      if (s[0] === "icon") { const [, x, y, z] = s.slice(0); const h = s[4] * 0.4, c = { l: s[2] - h, r: s[2] + h, top: s[3] - h, bottom: s[3] + h }; if (hit(q, c, 1)) out.push(`"${q.t}" lies on the icon ${s[1]}`); return; }
+      if (i <= last) return;
+      const z = shape(s), tone = s[0] === "dot" ? s[4] : s[5];
+      if (s[0] === "box" && (Math.min(s[3], s[4]) <= 2 || (last >= 0 && tone === (steps[last][0] === "dot" ? steps[last][4] : steps[last][5])))) return; // a thin line, or the same color as the ground
+      if (s[0] === "dot") { const near = Math.hypot(Math.max(q.l - s[1], 0, s[1] - q.r), Math.max(q.top - s[2], 0, s[2] - q.bottom)), far = Math.hypot(Math.max(Math.abs(q.l - s[1]), Math.abs(q.r - s[1])), Math.max(Math.abs(q.top - s[2]), Math.abs(q.bottom - s[2]))); if (near < s[3] - 1 && far > s[3] + 1) out.push(`"${q.t}" lies half on a dot`); return; }
+      if (z && s[0] !== "shape" && hit(q, z, 1.5) && !within(q, z)) out.push(`"${q.t}" lies half on a ${s[0]} at ${Math.round(z.l)}, ${Math.round(z.top)}`);
+      if (s[0] === "line" && (s[3] ?? 2) >= 1 && s[1].some((p, k) => k && crosses(s[1][k - 1], p, q))) out.push(`a line runs through "${q.t}"`);
+      if (s[0] === "arrow" && crosses([s[1], s[2]], [s[3], s[4]], q)) out.push(`an arrow runs through "${q.t}"`);
+    });
+  });
+  return [...new Set(out)];
+};
 const words = list => list.join(" ").split(/\s+/).length;
 for (const b of blogs) {
   const bad = (what, soft) => (soft ? hints : faults).push(`${b.id}: ${what}`);
@@ -63,7 +90,7 @@ for (const b of blogs) {
   if (b.id === "index") bad("index.json is the list of the blogs");
   if (!/^[a-z0-9-]+$/.test(b.id)) bad("the id has other signs than a-z, 0-9 and -");
   for (const x of [b.t, b.idea, ...b.lanes.map(l => l[0]), ...b.steps.filter(s => s[0] === "text").map(s => s[1]), ...b.read, ...b.ask]) { const odd = [...x].filter(c => !GLYPHS[c]); if (odd.length) bad(`no letter shape for ${[...new Set(odd)].join(" ")}`); }
-  if (b.t.length > 27) bad(`the title has ${b.t.length} letters, 27 at most`);
+  if (widthOf(b.t, 17) > 298) bad(`the title is ${Math.round(widthOf(b.t, 17))} wide, 298 at most`);
   if (b.t.split(" ").some(x => x.length > 12)) bad("a word of the title has over 12 letters");
   for (const x of sentences([...b.read, ...b.ask]).flat()) if (x.length > 230) bad(`a sentence has ${x.length} letters: ${x.slice(0, 50)}`);
   if (b.lanes.length !== 3 || b.lanes.some(l => !["blue", "amber", "green", "pink"].includes(l[1]) || !icons.has(l[2] === "sign" ? "signpost" : l[2]))) bad("lanes");
@@ -73,10 +100,11 @@ for (const b of blogs) {
     if (name === "text") { const [t, , , w, size = 13, , , , lines = 2] = a, need = linesOf(t, size, w); if (need > lines) bad(`"${t}" needs ${need} lines of ${w}`); if (Math.max(...t.split(" ").map(x => widthOf(x, size))) > w) bad(`a word of "${t}" is wider than ${w}`); if (size < 12) bad(`"${t}" is too small`); }
     if (name === "dot" || name === "box" || name === "icon") { const x = name === "icon" ? a[1] : a[0], y = name === "icon" ? a[2] : a[1]; if (x < 0 || x > 346 || y < 0 || y > 304 || (name === "box" && (x + a[2] > 346.5 || y + a[3] > 304.5))) bad(`${name} at ${x}, ${y} leaves the field`); }
   }
+  overlaps(b.steps).forEach(x => bad(x));
   // TalkBack reads all words of a drawing: none may repeat another one.
   const said = b.steps.filter(s => s[0] === "text").map(s => " " + s[1].toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ");
   said.forEach((x, i) => { if (said.indexOf(x) === i && x.trim().length > 2 && said.filter((y, j) => j !== i && y.includes(x)).length > 1) bad(`the words "${x.trim()}" stand in 3 texts`, true); });
-  for (const w of [...b.read, ...b.ask].join(" ").split(/[\s-]+/)) if (w.replace(/[^A-Za-z]/g, "").length > 14) bad(`the word ${w} is too long for a narrow card`, true);
+  for (const w of [...b.read, ...b.ask].join(" ").split(/[\s-]+/)) if (w.replace(/[^A-Za-z]/g, "").length > 14) bad(`the word ${w} is too long for a narrow card`, !/^[A-Za-z]+[.,:;!?]?$/.test(w));
   said.forEach((x, i) => { if (said.indexOf(x) !== i && x.trim().length > 3) bad(`"${x.trim()}" stands there twice`, true); });
   if (b.steps.length > STEPS) bad(`${b.steps.length} steps`);
   if (words(b.read) < 220) bad(`the long read has only ${words(b.read)} words`);

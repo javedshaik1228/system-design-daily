@@ -21,7 +21,7 @@ widget = {
     ctx.state.list = list.slice(0, 400);
     await keep(ctx, AHEAD);
   },
-  timeline(ctx) { return midnights(ctx.now, 2); },
+  timeline(ctx) { return midnights(ctx.now, 1); },
   actions: {
     async next(ctx) { ctx.state.turn += 1; ctx.state.view = null; await keep(ctx, 2); },
     async back(ctx) { if (placeOf(ctx) > 0) ctx.state.turn -= 1; ctx.state.view = null; await keep(ctx, 0); },
